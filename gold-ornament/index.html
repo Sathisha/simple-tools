@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gold Ornament Cost Calculator</title>
+<meta name="description" content="Total cost of a gold ornament from the gold rate, wastage/VA, making charges and GST, with a ±₹1,000 rate chart.">
+<style>
+  :root{
+    --bg:#faf7f0; --card:#ffffff; --ink:#2b2414; --muted:#7a6f58;
+    --gold:#b8860b; --gold-soft:#f3e7c4; --line:#e8dfc8; --accent:#8a5a00;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
+  .wrap{max-width:760px;margin:0 auto;padding:20px 16px 48px}
+  .back{display:inline-block;margin-bottom:8px;color:var(--muted);font-weight:600;text-decoration:none;font-size:.9rem}.back:hover{color:var(--accent)}
+  h1{font-size:1.5rem;margin:4px 0 2px;color:var(--accent)}
+  .sub{color:var(--muted);margin:0 0 18px;font-size:.92rem}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+  .card h2{font-size:1rem;margin:0 0 12px;color:var(--accent)}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px}
+  @media (max-width:560px){.grid{grid-template-columns:1fr}}
+  label{display:block;font-size:.82rem;color:var(--muted);margin-bottom:4px;font-weight:600}
+  .field{display:flex;gap:6px}
+  input,select{width:100%;padding:10px 11px;border:1px solid var(--line);border-radius:9px;font-size:1rem;background:#fffdf8;color:var(--ink)}
+  input:focus,select:focus{outline:2px solid var(--gold-soft);border-color:var(--gold)}
+  .field select{width:auto;min-width:96px}
+  .hint{font-size:.75rem;color:var(--muted);margin-top:3px}
+  table{width:100%;border-collapse:collapse;font-size:.95rem}
+  td{padding:8px 4px;border-bottom:1px dashed var(--line);vertical-align:top}
+  td.amt{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  td small{color:var(--muted);display:block;font-size:.76rem}
+  tr.sub td{font-weight:600;border-bottom:1px solid var(--line)}
+  .total{display:flex;justify-content:space-between;align-items:baseline;background:var(--gold-soft);border-radius:10px;padding:14px 16px;margin-top:12px}
+  .total span:first-child{font-weight:700}
+  .total .big{font-size:1.6rem;font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums}
+  .formula{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.85rem;background:#fbf6e8;border:1px solid var(--line);border-radius:9px;padding:12px;white-space:pre-wrap;overflow-x:auto}
+  .row-actions{display:flex;gap:8px;margin-top:12px}
+  button{padding:9px 14px;border-radius:9px;border:1px solid var(--gold);background:#fff;color:var(--accent);font-weight:600;cursor:pointer}
+  button.primary{background:var(--gold);color:#fff}
+  .note{font-size:.78rem;color:var(--muted);margin-top:10px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="../">← All tools</a>
+  <h1>Gold Ornament Cost Calculator</h1>
+  <p class="sub">Enter the gold rate, weight, wastage and GST. The total updates as you type.</p>
+
+  <div class="card">
+    <h2>Gold</h2>
+    <div class="grid">
+      <div>
+        <label for="rate">Gold rate (₹)</label>
+        <div class="field">
+          <input id="rate" type="number" inputmode="decimal" min="0" step="any" value="7200">
+          <select id="rateUnit">
+            <option value="1">per gram</option>
+            <option value="10">per 10 g</option>
+          </select>
+        </div>
+      </div>
+      <div>
+        <label for="rateBasis">Rate is quoted for</label>
+        <select id="rateBasis">
+          <option value="same">Same purity as ornament</option>
+          <option value="24">24K (convert to ornament purity)</option>
+        </select>
+        <div class="hint">Pick 24K if you only have the 24K rate.</div>
+      </div>
+      <div>
+        <label for="purity">Ornament purity</label>
+        <select id="purity">
+          <option value="99.9">24K (99.9%)</option>
+          <option value="91.6" selected>22K (91.6%)</option>
+          <option value="75">18K (75%)</option>
+          <option value="58.5">14K (58.5%)</option>
+        </select>
+      </div>
+      <div>
+        <label for="weight">Net gold weight (g)</label>
+        <input id="weight" type="number" inputmode="decimal" min="0" step="any" value="10">
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Charges</h2>
+    <div class="grid">
+      <div>
+        <label for="wastage">Wastage / VA</label>
+        <div class="field">
+          <input id="wastage" type="number" inputmode="decimal" min="0" step="any" value="12">
+          <select id="wastageType">
+            <option value="pct">%</option>
+            <option value="gram">grams</option>
+          </select>
+        </div>
+        <div class="hint">% of gold value, or extra grams charged at the gold rate.</div>
+      </div>
+      <div>
+        <label for="making">Making charges (optional)</label>
+        <div class="field">
+          <input id="making" type="number" inputmode="decimal" min="0" step="any" value="0">
+          <select id="makingType">
+            <option value="flat">₹ flat</option>
+            <option value="pergram">₹ / gram</option>
+            <option value="pct">%</option>
+          </select>
+        </div>
+      </div>
+      <div>
+        <label for="stone">Stone / other charges (₹)</label>
+        <input id="stone" type="number" inputmode="decimal" min="0" step="any" value="0">
+      </div>
+      <div>
+        <label for="gst">GST (%)</label>
+        <input id="gst" type="number" inputmode="decimal" min="0" step="any" value="3">
+        <div class="hint">Gold jewellery GST in India is 3%.</div>
+      </div>
+      <div>
+        <label for="discount">Discount (₹, before GST)</label>
+        <input id="discount" type="number" inputmode="decimal" min="0" step="any" value="0">
+      </div>
+      <div>
+        <label for="oldGold">Old gold exchange value (₹)</label>
+        <input id="oldGold" type="number" inputmode="decimal" min="0" step="any" value="0">
+        <div class="hint">Deducted after GST.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Cost breakdown</h2>
+    <table id="breakdown"></table>
+    <div class="total"><span>Total payable</span><span class="big" id="total">₹0</span></div>
+    <div class="row-actions">
+      <button class="primary" onclick="copySummary()">Copy summary</button>
+      <button onclick="resetForm()">Reset</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Formula used</h2>
+    <div class="formula">Rate per gram (R)   = Rate ÷ unit  [× purity ÷ 99.9 if rate is 24K]
+Gold value (G)      = Weight × R
+Wastage (W)         = G × Wastage%          (if %)
+                    = Wastage grams × R     (if grams)
+Making (M)          = flat | Weight × ₹/g | G × %
+Taxable value (T)   = G + W + M + Stones − Discount
+GST                 = T × GST%
+Total               = T + GST − Old gold exchange</div>
+    <p class="note">Jewellers differ: some apply wastage to (gold + making), some charge GST on making separately. Adjust the inputs to match your bill.</p>
+  </div>
+
+  <div class="card">
+    <h2>Total cost vs gold rate (±₹1,000)</h2>
+    <svg id="chart" viewBox="0 0 720 340" width="100%" role="img" aria-label="Line chart of total ornament cost as the gold rate varies by plus or minus 1000 rupees"></svg>
+    <p class="note" id="chartNote"></p>
+    <table id="chartTable"></table>
+  </div>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const ids = ["rate","rateUnit","rateBasis","purity","weight","wastage","wastageType","making","makingType","stone","gst","discount","oldGold"];
+const defaults = {};
+ids.forEach(i => defaults[i] = $(i).value);
+
+const num = id => { const v = parseFloat($(id).value); return isNaN(v) || v < 0 ? 0 : v; };
+const inr = v => "₹" + v.toLocaleString("en-IN",{minimumFractionDigits:2,maximumFractionDigits:2});
+
+let lastSummary = "";
+
+function totalFor(rateInput){
+  const purity = parseFloat($("purity").value);
+  let R = rateInput / parseFloat($("rateUnit").value);
+  if ($("rateBasis").value === "24") R = R * purity / 99.9;
+  const wt = num("weight"), G = wt * R, wVal = num("wastage");
+  const W = $("wastageType").value === "pct" ? G * wVal / 100 : wVal * R;
+  const mVal = num("making"), mt = $("makingType").value;
+  const M = mt === "flat" ? mVal : mt === "pergram" ? wt * mVal : G * mVal / 100;
+  const T = Math.max(0, G + W + M + num("stone") - num("discount"));
+  return T + T * num("gst") / 100 - num("oldGold");
+}
+
+const inrShort = v => "₹" + Math.round(v).toLocaleString("en-IN");
+
+function drawChart(){
+  const base = num("rate"), unit = $("rateUnit").selectedOptions[0].text;
+  const pts = [];
+  for (let d = -1000; d <= 1000; d += 100){
+    const r = base + d;
+    if (r < 0) continue;
+    pts.push({d, r, t: totalFor(r)});
+  }
+  const W = 720, H = 340, L = 86, Rm = 20, Tm = 24, B = 56;
+  const svg = $("chart");
+  if (pts.length < 2 || base <= 0){ svg.innerHTML = ""; $("chartTable").innerHTML = ""; return; }
+  const xs = pts.map(p => p.r), ys = pts.map(p => p.t);
+  const xMin = Math.min(...xs), xMax = Math.max(...xs);
+  let yMin = Math.min(...ys), yMax = Math.max(...ys);
+  if (yMax === yMin){ yMax += 1; yMin -= 1; }
+  const pad = (yMax - yMin) * 0.08; yMin -= pad; yMax += pad;
+  const X = r => L + (r - xMin) / (xMax - xMin) * (W - L - Rm);
+  const Y = t => Tm + (yMax - t) / (yMax - yMin) * (H - Tm - B);
+
+  let g = "";
+  for (let i = 0; i <= 4; i++){
+    const v = yMin + (yMax - yMin) * i / 4, y = Y(v);
+    g += `<line x1="${L}" x2="${W-Rm}" y1="${y}" y2="${y}" stroke="#eee5cf"/>`
+       + `<text x="${L-8}" y="${y+4}" text-anchor="end" font-size="12" fill="#7a6f58">${inrShort(v)}</text>`;
+  }
+  pts.forEach(p => { if (p.d % 500 === 0)
+    g += `<text x="${X(p.r)}" y="${H-B+18}" text-anchor="middle" font-size="12" fill="#7a6f58">${p.r.toLocaleString("en-IN")}</text>`
+       + `<text x="${X(p.r)}" y="${H-B+33}" text-anchor="middle" font-size="11" fill="#a99c7d">${p.d>0?"+":""}${p.d}</text>`; });
+  g += `<text x="${(L+W-Rm)/2}" y="${H-6}" text-anchor="middle" font-size="12" fill="#7a6f58">Gold rate (₹ ${unit})</text>`;
+
+  const path = pts.map((p,i) => `${i?"L":"M"}${X(p.r).toFixed(1)},${Y(p.t).toFixed(1)}`).join(" ");
+  const area = `${path} L${X(xMax)},${H-B} L${X(xMin)},${H-B} Z`;
+  g += `<path d="${area}" fill="#b8860b" opacity="0.10"/>`;
+  g += `<path d="${path}" fill="none" stroke="#b8860b" stroke-width="2.5"/>`;
+  pts.forEach(p => {
+    const cur = p.d === 0;
+    g += `<circle cx="${X(p.r)}" cy="${Y(p.t)}" r="${cur?6:3.5}" fill="${cur?"#8a5a00":"#fff"}" stroke="#b8860b" stroke-width="2">`
+       + `<title>Rate ₹${p.r.toLocaleString("en-IN")} → Total ${inr(p.t)}</title></circle>`;
+  });
+  const c = pts.find(p => p.d === 0);
+  if (c){
+    const cx = X(c.r), cy = Y(c.t), anchor = cx > W*0.7 ? "end" : "start", off = anchor === "end" ? -10 : 10;
+    g += `<line x1="${cx}" x2="${cx}" y1="${cy}" y2="${H-B}" stroke="#8a5a00" stroke-dasharray="4 4"/>`
+       + `<text x="${cx+off}" y="${cy-10}" text-anchor="${anchor}" font-size="13" font-weight="700" fill="#8a5a00">Current: ${inrShort(c.t)}</text>`;
+  }
+  svg.innerHTML = g;
+
+  const lo = pts[0], hi = pts[pts.length-1];
+  const perStep = (hi.t - lo.t) / ((hi.r - lo.r) / 100);
+  $("chartNote").textContent = `Every ₹100 change in the rate (${unit}) changes the total by about ${inr(perStep)}.`;
+  $("chartTable").innerHTML = `<tr><td><b>Rate</b></td><td class="amt"><b>Total payable</b></td><td class="amt"><b>Change</b></td></tr>`
+    + pts.filter(p => p.d % 250 === 0 || p.d === 0).map(p =>
+      `<tr${p.d===0?' class="sub"':""}><td>₹${p.r.toLocaleString("en-IN")} <small>${p.d>0?"+":""}${p.d}</small></td><td class="amt">${inr(p.t)}</td><td class="amt">${p.d===0?"—":(p.t-c.t>0?"+":"−")+inr(Math.abs(p.t-c.t))}</td></tr>`).join("");
+}
+
+function calc(){
+  const purity = parseFloat($("purity").value);
+  let R = num("rate") / parseFloat($("rateUnit").value);
+  if ($("rateBasis").value === "24") R = R * purity / 99.9;
+
+  const wt = num("weight");
+  const G = wt * R;
+
+  const wVal = num("wastage");
+  const W = $("wastageType").value === "pct" ? G * wVal / 100 : wVal * R;
+  const wLabel = $("wastageType").value === "pct" ? `${wVal}% of gold value` : `${wVal} g × ${inr(R)}`;
+
+  const mVal = num("making"), mt = $("makingType").value;
+  const M = mt === "flat" ? mVal : mt === "pergram" ? wt * mVal : G * mVal / 100;
+  const mLabel = mt === "flat" ? "flat" : mt === "pergram" ? `${wt} g × ₹${mVal}` : `${mVal}% of gold value`;
+
+  const S = num("stone"), D = num("discount");
+  const T = Math.max(0, G + W + M + S - D);
+  const gstPct = num("gst");
+  const GST = T * gstPct / 100;
+  const old = num("oldGold");
+  const total = T + GST - old;
+
+  const rows = [
+    ["Rate per gram", `${$("purity").selectedOptions[0].text}`, R],
+    ["Gold value", `${wt} g × ${inr(R)}`, G],
+    ["Wastage / VA", wLabel, W],
+  ];
+  if (M) rows.push(["Making charges", mLabel, M]);
+  if (S) rows.push(["Stone / other", "", S]);
+  if (D) rows.push(["Discount", "", -D]);
+
+  let html = rows.map(([a,b,v]) => `<tr><td>${a}${b?`<small>${b}</small>`:""}</td><td class="amt">${inr(v)}</td></tr>`).join("");
+  html += `<tr class="sub"><td>Taxable value</td><td class="amt">${inr(T)}</td></tr>`;
+  html += `<tr><td>GST<small>${gstPct}% of taxable value</small></td><td class="amt">${inr(GST)}</td></tr>`;
+  if (old) html += `<tr><td>Old gold exchange</td><td class="amt">−${inr(old)}</td></tr>`;
+  $("breakdown").innerHTML = html;
+  $("total").textContent = inr(total);
+
+  lastSummary = rows.slice(1).map(([a,,v]) => `${a}: ${inr(v)}`).join("\n")
+    + `\nTaxable value: ${inr(T)}\nGST (${gstPct}%): ${inr(GST)}`
+    + (old ? `\nOld gold exchange: -${inr(old)}` : "")
+    + `\nTOTAL: ${inr(total)}`;
+  drawChart();
+}
+
+function copySummary(){
+  if (navigator.clipboard) navigator.clipboard.writeText(lastSummary).catch(()=>{});
+}
+function resetForm(){ ids.forEach(i => $(i).value = defaults[i]); calc(); }
+
+ids.forEach(i => { $(i).addEventListener("input", calc); $(i).addEventListener("change", calc); });
+calc();
+</script>
+</body>
+</html>

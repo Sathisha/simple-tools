@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EMI to Tenure</title>
+<meta name="description" content="Move your EMI and see how many years and months are left on a reducing-balance loan.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1116);--ink:light-dark(#111,#eef0f3);--mut:light-dark(#5b6270,#9aa3b2);--line:light-dark(#e3e6eb,#252b35);--card:light-dark(#f5f6f8,#161b23);--red:#e6261f;--blue:#0a5cff;--amber:#ffb400;--green:#00a05a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px);max-width:1240px;margin:0 auto}
+h1,h2{font-weight:800;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(30px,4vw,44px)}h2{font-size:clamp(22px,2.6vw,28px);margin-bottom:14px}
+.mut{color:var(--mut)}.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.fig{position:relative;min-height:260px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.scroll{overflow-x:auto}
+.back{display:inline-block;margin-bottom:14px;color:var(--mut);font-weight:600;text-decoration:none;font-size:14px}.back:hover{color:var(--ink)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.top{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start;margin-top:22px}
+@media(max-width:760px){.top{grid-template-columns:minmax(0,1fr)}.res{order:-1}}
+.in label{display:block;font-weight:600;font-size:14px;margin:16px 0 6px}
+.in .row{display:flex;align-items:center;gap:8px;border:2px solid var(--line);border-radius:10px;padding:0 12px;background:var(--bg)}
+.in .row:focus-within{border-color:var(--blue)}
+.in .row span{color:var(--mut);font-weight:600}
+.in input[type=number]{flex:1;font:600 18px Figtree,sans-serif;border:0;background:none;color:var(--ink);height:48px;outline:0;width:100%}
+.emiBox{border-color:var(--red)!important}
+input[type=range]{width:100%;height:44px;accent-color:var(--red);margin:4px 0 0}
+.hint{font-size:13px;color:var(--mut);margin-top:4px}
+.steps{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.steps button{font:600 14px Figtree,sans-serif;min-height:40px;padding:0 12px;border-radius:20px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.steps button:hover,.steps button:focus-visible{border-color:var(--red);outline:0}
+.res{background:var(--card);border-radius:16px;padding:clamp(18px,3vw,28px)}
+.big{font:800 clamp(48px,8vw,84px)/1 Figtree,sans-serif;color:var(--red);letter-spacing:-.02em}
+.big small{font-size:.42em;font-weight:600;color:var(--ink);margin:0 .25em 0 .08em}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px 20px;margin:18px 0 8px}
+.kpis div b{display:block;font-size:20px;font-weight:800}.kpis div span{font-size:13px;color:var(--mut)}
+.save{margin-top:10px;padding:10px 14px;border-radius:10px;border-left:6px solid var(--green);background:var(--bg);font-weight:600}
+.save.bad{border-color:var(--amber)}
+.warn{color:var(--red);font-weight:700;font-size:20px;margin-top:8px}
+.split{display:flex;height:14px;border-radius:7px;overflow:hidden;margin:6px 0 4px}
+.split i{display:block;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:var(--mut)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+</style>
+<section class="band">
+  <a class="back" href="../">← All tools</a>
+  <h1>How long until the home loan is closed?</h1>
+  <p class="mut" style="margin:8px 0 0">Enter what's left on the loan and the rate, then move the EMI. The time left updates as you go.</p>
+  <div class="top">
+    <form class="in" id="f" autocomplete="off">
+      <label for="p">Outstanding principal</label>
+      <div class="row"><span>₹</span><input id="p" type="number" inputmode="decimal" min="0" step="1000" value="3000000"></div>
+      <div class="hint num" id="pW"></div>
+      <label for="r">Annual interest rate</label>
+      <div class="row"><input id="r" type="number" inputmode="decimal" min="0" max="40" step="0.05" value="8.5"><span>%</span></div>
+      <label for="c">Your current EMI <span class="mut" style="font-weight:400">(for comparison)</span></label>
+      <div class="row"><span>₹</span><input id="c" type="number" inputmode="decimal" min="0" step="100" value="26035"></div>
+      <label for="e" style="color:var(--red)">EMI to try</label>
+      <div class="row emiBox"><span>₹</span><input id="e" type="number" inputmode="decimal" min="0" step="100" value="30000"></div>
+      <input id="es" type="range" aria-label="EMI slider" min="0" max="100" step="100">
+      <div class="hint num" id="eRange"></div>
+      <div class="steps" id="steps"></div>
+      <p class="hint" style="margin-top:14px">Starting values are a sample loan (₹30 L at 8.5% over 20 years). Your entries are kept in this browser only.</p>
+    </form>
+    <div class="res" aria-live="polite">
+      <div class="mut" style="font-weight:600">Time left at this EMI</div>
+      <div class="big num" id="big">–</div>
+      <div id="warn"></div>
+      <div class="kpis" id="kpis"></div>
+      <div id="save"></div>
+      <div style="margin-top:18px;font-weight:600;font-size:14px">Where the remaining payments go</div>
+      <div class="split" id="split"></div>
+      <div class="legend" id="splitL"></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.chart{border-top:2px solid var(--line)}
+</style>
+<section class="band chart">
+  <h2>Balance falling to zero</h2>
+  <div class="legend" style="margin-bottom:8px"><span><i style="background:var(--red)"></i>EMI to try</span><span><i style="background:var(--blue)"></i>Current EMI</span></div>
+  <div class="fig"><svg id="chart" role="img" aria-label="Outstanding balance over time"></svg></div>
+</section>
+
+<style>
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th{font-size:13px;color:var(--mut);font-weight:600}
+th:first-child,td:first-child{text-align:left}
+tr.cur td{font-weight:800}tr.cur td:first-child{color:var(--blue)}tr.try td{font-weight:800}tr.try td:first-child{color:var(--red)}
+tbody tr{cursor:pointer}tbody tr:hover{background:var(--card)}
+details{margin-top:28px}summary{cursor:pointer;font-weight:800;font-size:20px;min-height:44px;display:flex;align-items:center}
+</style>
+<section class="band" style="border-top:2px solid var(--line)">
+  <h2>What different EMIs do</h2>
+  <p class="mut" style="margin:-6px 0 12px;font-size:14px">Tap a row to try that EMI.</p>
+  <div class="scroll"><table><thead><tr><th>EMI</th><th>Time left</th><th>Months</th><th>Interest left</th><th>Interest saved</th></tr></thead><tbody id="tbl"></tbody></table></div>
+  <details>
+    <summary>Year-by-year schedule at the EMI you're trying</summary>
+    <div class="scroll"><table><thead><tr><th>Year</th><th>Paid</th><th>Principal</th><th>Interest</th><th>Balance at end</th></tr></thead><tbody id="yr"></tbody></table></div>
+  </details>
+</section>
+
+<style>
+.how{background:var(--card)}.how .band{padding-block:clamp(24px,3vw,40px)}
+.how code{font:600 15px ui-monospace,monospace;background:var(--bg);padding:2px 6px;border-radius:6px}
+.how p{max-width:70ch}
+</style>
+<section class="how"><div class="band">
+  <h2>Do you need the original loan amount?</h2>
+  <p>No. A reducing-balance loan only cares about three things today: the <b>outstanding principal</b> (P), the <b>monthly rate</b> (r = annual % ÷ 12 ÷ 100) and the <b>EMI</b> (E). The original amount and what you've paid so far are already baked into P.</p>
+  <p>Months left: <code>n = −ln(1 − P·r ÷ E) ÷ ln(1 + r)</code></p>
+  <p>The EMI must be more than the month's interest (<code>P·r</code>), or the balance never falls. This page also steps through the months one by one, so the last, smaller EMI and the exact interest are shown. Small differences from your bank's statement come from daily-interest or rounding conventions, and from rate changes in the future.</p>
+</div></section>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const inr=v=>'₹'+Math.round(v).toLocaleString('en-IN');
+const lakh=v=>v>=1e7?'₹'+(v/1e7).toFixed(2)+' Cr':v>=1e5?'₹'+(v/1e5).toFixed(2)+' L':inr(v);
+const ym=n=>{const y=Math.floor(n/12),m=n%12;return (y?y+'y ':'')+(m||!y?m+'m':'')};
+const MAX=1200;
+function sim(P,r,E){
+  if(P<=0)return{n:0,interest:0,last:0,bal:[0],years:[]};
+  if(E<=P*r+0.005)return null;
+  let b=P,n=0,I=0,last=E,bal=[P],years=[],yr={pd:0,pr:0,it:0};
+  while(b>0.005&&n<MAX){
+    const it=b*r;let pay=E;
+    if(b+it<=E){pay=b+it;last=pay}
+    const pr=pay-it;b-=pr;n++;I+=it;bal.push(Math.max(b,0));
+    yr.pd+=pay;yr.pr+=pr;yr.it+=it;
+    if(n%12===0||b<=0.005){years.push({...yr,bal:Math.max(b,0)});yr={pd:0,pr:0,it:0}}
+  }
+  return{n,interest:I,last,bal,years};
+}
+const ids=['p','r','c','e'];
+try{const s=JSON.parse(localStorage.getItem('emiTenure')||'null');if(s)ids.forEach(k=>{if(s[k]!=null)$(k).value=s[k]})}catch(e){}
+function vals(){const g=k=>Math.max(0,parseFloat($(k).value)||0);return{P:g('p'),R:g('r'),C:g('c'),E:g('e')}}
+function setRange(P,r){
+  const min=Math.ceil((P*r+100)/100)*100;
+  const max=Math.max(min+1000,Math.ceil(P*(r?r/(1-Math.pow(1+r,-12)):1/12)/100)*100);
+  $('es').min=min;$('es').max=max;
+  $('eRange').textContent='Slider: '+inr(min)+' (barely above interest) to '+inr(max)+' (closes in a year)';
+  return{min,max};
+}
+let cur=null;
+function render(fromSlider){
+  const{P,R,C,E}=vals(),r=R/1200;
+  try{localStorage.setItem('emiTenure',JSON.stringify({p:P,r:R,c:C,e:E}))}catch(e){}
+  $('pW').textContent=P?lakh(P)+' outstanding':'';
+  setRange(P,r);
+  if(!fromSlider)$('es').value=E;
+  const s=sim(P,r,E),base=C?sim(P,r,C):null;cur=s;
+  const minE=P*r;
+  $('steps').innerHTML=[1000,2000,5000,10000].map(d=>`<button type="button" data-d="${d}">+${d.toLocaleString('en-IN')}</button>`).join('')+(C?`<button type="button" data-d="cur">= current</button>`:'');
+  if(!s){
+    $('big').textContent='Never';
+    $('warn').innerHTML=`<div class="warn">This EMI doesn't cover the monthly interest of ${inr(minE)}.</div>`;
+    $('kpis').innerHTML='';$('save').innerHTML='';$('split').innerHTML='';$('splitL').innerHTML='';
+  }else{
+    $('warn').innerHTML='';
+    const y=Math.floor(s.n/12),m=s.n%12;
+    $('big').innerHTML=`${y}<small>yrs</small>${m}<small>mo</small>`;
+    const d=new Date();d.setDate(1);d.setMonth(d.getMonth()+s.n);
+    const fmt=d.toLocaleDateString('en-IN',{month:'short',year:'numeric'});
+    const tot=P+s.interest;
+    $('kpis').innerHTML=[
+      [s.n+' EMIs','to go'],
+      [fmt,'last EMI, if next one is due this month'],
+      [inr(s.last),'last (part) EMI'],
+      [lakh(s.interest),'interest still to pay'],
+      [lakh(tot),'total still to pay'],
+      [inr(minE),'this month’s interest']
+    ].map(([a,b])=>`<div><b class="num">${a}</b><span>${b}</span></div>`).join('');
+    if(base&&C!==E){
+      const dm=base.n-s.n,di=base.interest-s.interest;
+      $('save').innerHTML=dm>=0
+        ?`<div class="save">${ym(dm)} sooner and ${lakh(di)} less interest than your current EMI of ${inr(C)}.</div>`
+        :`<div class="save bad">${ym(-dm)} longer and ${lakh(-di)} more interest than your current EMI of ${inr(C)}.</div>`;
+    }else if(C&&!base){$('save').innerHTML=`<div class="save bad">Your current EMI of ${inr(C)} doesn't cover this month's interest.</div>`}
+    else $('save').innerHTML='';
+    const pp=tot?P/tot*100:0;
+    $('split').innerHTML=`<i style="width:${pp}%;background:var(--blue)"></i><i style="width:${100-pp}%;background:var(--amber)"></i>`;
+    $('splitL').innerHTML=`<span><i style="background:var(--blue)"></i>Principal ${lakh(P)} (${pp.toFixed(0)}%)</span><span><i style="background:var(--amber)"></i>Interest ${lakh(s.interest)} (${(100-pp).toFixed(0)}%)</span>`;
+  }
+  const set=new Set();if(C)[C,C+2000,C+5000,C+10000,C+15000,C+20000,C*2].forEach(v=>set.add(Math.round(v)));
+  set.add(Math.round(E));
+  const rows=[...set].filter(v=>v>0).sort((a,b)=>a-b);
+  $('tbl').innerHTML=rows.map(v=>{const t=sim(P,r,v);const cls=v===Math.round(E)?'try':v===Math.round(C)?'cur':'';
+    if(!t)return`<tr class="${cls}" data-e="${v}"><td class="num">${inr(v)}</td><td colspan="4" style="text-align:left">Doesn't cover interest</td></tr>`;
+    const sv=base?base.interest-t.interest:0;
+    return`<tr class="${cls}" data-e="${v}"><td class="num">${inr(v)}${v===Math.round(C)?' · now':''}</td><td class="num">${ym(t.n)}</td><td class="num">${t.n}</td><td class="num">${lakh(t.interest)}</td><td class="num">${base?(sv>0?lakh(sv):sv<0?'−'+lakh(-sv):'—'):'—'}</td></tr>`}).join('');
+  $('yr').innerHTML=s?s.years.map((y,i)=>`<tr><td>Year ${i+1}</td><td class="num">${inr(y.pd)}</td><td class="num">${inr(y.pr)}</td><td class="num">${inr(y.it)}</td><td class="num">${inr(y.bal)}</td></tr>`).join(''):'<tr><td colspan="5" style="text-align:left">No schedule: the EMI doesn’t cover interest.</td></tr>';
+  draw(P,s,base);
+}
+const svg=$('chart');let last=[0,null,null];
+function draw(P,s,base){
+  last=[P,s,base];
+  const W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return;
+  const L=W<520?44:64,Rr=16,T=12,B=30,w=W-L-Rr,h=H-T-B;
+  const N=Math.max(s?s.n:0,base?base.n:0,12);
+  const x=i=>L+i/N*w,y=v=>T+h-(P?v/P:0)*h;
+  const path=a=>a.map((v,i)=>(i?'L':'M')+x(i).toFixed(1)+','+y(v).toFixed(1)).join('');
+  let g='';
+  const yt=W<520?[0,.5,1]:[0,.25,.5,.75,1];
+  yt.forEach(f=>{g+=`<line x1="${L}" x2="${W-Rr}" y1="${y(P*f)}" y2="${y(P*f)}" stroke="var(--line)"/><text x="${L-8}" y="${y(P*f)+4}" text-anchor="end" font-size="12" fill="var(--mut)">${lakh(P*f).replace('₹','')}</text>`});
+  const stepY=N>240?5:N>96?2:1;
+  for(let yr=0;yr*12<=N;yr+=stepY){g+=`<text x="${x(yr*12)}" y="${H-8}" text-anchor="middle" font-size="12" fill="var(--mut)">${yr}y</text>`}
+  if(base)g+=`<path d="${path(base.bal)}" fill="none" stroke="var(--blue)" stroke-width="3" stroke-linejoin="round" opacity=".85"/>`;
+  if(s){g+=`<path d="${path(s.bal)}" fill="none" stroke="var(--red)" stroke-width="5" stroke-linejoin="round"/><circle cx="${x(s.n)}" cy="${y(0)}" r="7" fill="var(--bg)" stroke="var(--red)" stroke-width="4"/>`}
+  if(base)g+=`<circle cx="${x(base.n)}" cy="${y(0)}" r="6" fill="var(--bg)" stroke="var(--blue)" stroke-width="3"/>`;
+  svg.innerHTML=g;
+}
+const ro=new ResizeObserver(()=>draw(...last));ro.observe(svg);
+['p','r','c','e'].forEach(k=>$(k).addEventListener('input',()=>render(false)));
+$('es').addEventListener('input',()=>{$('e').value=$('es').value;render(true)});
+$('steps').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;const{E,C}=vals();$('e').value=b.dataset.d==='cur'?C:E+ +b.dataset.d;render(false)});
+$('tbl').addEventListener('click',ev=>{const tr=ev.target.closest('tr');if(!tr)return;$('e').value=tr.dataset.e;render(false);window.scrollTo({top:0,behavior:'smooth'})});
+$('f').addEventListener('submit',ev=>ev.preventDefault());
+render(false);
+}
+</script>
+</body></html>

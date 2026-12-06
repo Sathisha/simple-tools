@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tools · Sathisha NS</title>
+<meta name="description" content="Small, single-page calculators that run entirely in your browser.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1116);--ink:light-dark(#111,#eef0f3);--mut:light-dark(#5b6270,#9aa3b2);--line:light-dark(#e3e6eb,#252b35);--card:light-dark(#f5f6f8,#161b23)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif}
+main{max-width:880px;margin:0 auto;padding:clamp(32px,6vw,72px) max(5vw,16px)}
+h1{font-size:clamp(32px,5vw,48px);font-weight:800;line-height:1.05;margin:0 0 8px}
+.lead{color:var(--mut);margin:0 0 32px;max-width:60ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+a.tool{display:block;padding:22px;border-radius:16px;background:var(--card);border:2px solid transparent;color:inherit;text-decoration:none;transition:border-color .15s}
+a.tool:hover,a.tool:focus-visible{border-color:var(--accent);outline:0}
+.tool .dot{width:36px;height:6px;border-radius:3px;background:var(--accent);margin-bottom:14px}
+.tool h2{font-size:21px;font-weight:800;margin:0 0 6px}
+.tool p{margin:0;color:var(--mut);font-size:15px}
+footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);color:var(--mut);font-size:13px}
+footer a{color:inherit}
+</style></head><body>
+<main>
+  <h1>Tools</h1>
+  <p class="lead">Small calculators for everyday money questions. Each one is a single page that runs in your browser; nothing you type is sent anywhere.</p>
+  <div class="grid">
+    <a class="tool" href="emi-tenure/" style="--accent:#e6261f">
+      <div class="dot"></div>
+      <h2>EMI to Tenure</h2>
+      <p>Move your EMI and see how many years and months are left on a home loan, with interest saved and a payoff chart.</p>
+    </a>
+    <a class="tool" href="gold-ornament/" style="--accent:#b8860b">
+      <div class="dot"></div>
+      <h2>Gold Ornament Cost</h2>
+      <p>Total price of an ornament from the gold rate, purity, wastage/VA, making charges and GST, with a ±₹1,000 rate chart.</p>
+    </a>
+  </div>
+  <footer>By Sathisha NS · <a href="https://github.com/Sathisha/simple-tools">Source on GitHub</a> · Estimates only, not financial advice.</footer>
+</main>
+</body></html>
