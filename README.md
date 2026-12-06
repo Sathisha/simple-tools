@@ -2,7 +2,7 @@
 
 Small, self-contained calculators. Each tool is a single HTML file with no build step and no backend; everything runs in the browser.
 
-Live at **https://sathisha.github.io/tools/**
+Live at **https://sathisha.github.io/tools/** (redirects to `/simple-tools/`)
 
 | Tool | Path | What it does |
 |---|---|---|
