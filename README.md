@@ -7,6 +7,7 @@ Live at **https://sathisha.github.io/tools/** (redirects to `/simple-tools/`)
 | Tool | Path | What it does |
 |---|---|---|
 | EMI to Tenure | [`emi-tenure/`](emi-tenure/) | Adjust the EMI on a reducing-balance loan and see the years and months left, interest saved, a payoff chart and a yearly schedule. |
+| Higher EMI vs RD + Prepay | [`emi-vs-rd/`](emi-vs-rd/) | Compare adding a fixed extra amount to the EMI with saving it in an RD (quarterly compounding, taxed at your slab) and part-paying the loan at maturity. |
 | Gold Ornament Cost | [`gold-ornament/`](gold-ornament/) | Total cost of a gold ornament from rate, purity, wastage/VA, making charges, stones, discount, GST and old-gold exchange, plus a ±₹1,000 rate-sensitivity chart. |
 
 ## Adding a tool

@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Higher EMI vs RD + part-payment</title>
+<meta name="description" content="Compare raising your home loan EMI with saving the same amount in an RD and prepaying the loan from it.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1116);--ink:light-dark(#111,#eef0f3);--mut:light-dark(#5b6270,#9aa3b2);--line:light-dark(#e3e6eb,#252b35);--card:light-dark(#f5f6f8,#161b23);--red:#e6261f;--blue:#0a5cff;--amber:#ffb400;--green:#00a05a;--gray:light-dark(#9aa3b2,#5b6270)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px);max-width:1240px;margin:0 auto}
+h1,h2{font-weight:800;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(30px,4vw,44px)}h2{font-size:clamp(22px,2.6vw,28px);margin-bottom:14px}
+.mut{color:var(--mut)}.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.back{display:inline-block;margin-bottom:14px;color:var(--mut);font-weight:600;text-decoration:none;font-size:14px}.back:hover{color:var(--ink)}
+.top{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start;margin-top:22px}
+@media(max-width:760px){.top{grid-template-columns:minmax(0,1fr)}.res{order:-1}}
+.in label{display:block;font-weight:600;font-size:14px;margin:14px 0 6px}
+.in .row{display:flex;align-items:center;gap:8px;border:2px solid var(--line);border-radius:10px;padding:0 12px;background:var(--bg)}
+.in .row:focus-within{border-color:var(--blue)}
+.in .row span{color:var(--mut);font-weight:600}
+.in input,.in select{flex:1;font:600 18px Figtree,sans-serif;border:0;background:none;color:var(--ink);height:46px;outline:0;width:100%}
+.in h3{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);margin:22px 0 0}
+.hint{font-size:13px;color:var(--mut);margin-top:4px}
+.res{display:grid;gap:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.card{background:var(--card);border-radius:16px;padding:18px 20px;border-top:6px solid var(--c)}
+.card .t{font-weight:800;font-size:17px}.card .s{font-size:13px;color:var(--mut);margin-bottom:10px}
+.card .big{font:800 clamp(34px,5vw,48px)/1 Figtree,sans-serif;color:var(--c)}
+.card .big small{font-size:.45em;font-weight:600;color:var(--ink);margin:0 .25em 0 .08em}
+.card dl{display:grid;grid-template-columns:1fr auto;gap:4px 12px;margin:12px 0 0;font-size:14px}
+.card dt{color:var(--mut)}.card dd{margin:0;font-weight:700;text-align:right}
+.verdict{padding:14px 18px;border-radius:12px;border-left:6px solid var(--green);background:var(--card);font-weight:600}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:var(--mut)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.fig{position:relative;min-height:280px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th{font-size:13px;color:var(--mut);font-weight:600}
+th:first-child,td:first-child{text-align:left}
+td.hl{background:color-mix(in srgb,var(--green) 14%,transparent);font-weight:800}
+tr.pp td{background:color-mix(in srgb,var(--amber) 16%,transparent)}
+.how{background:var(--card)}.how .band{padding-block:clamp(24px,3vw,40px)}
+.how p,.how li{max-width:72ch}
+.how code{font:600 15px ui-monospace,monospace;background:var(--bg);padding:2px 6px;border-radius:6px}
+</style></head><body>
+
+<section class="band">
+  <a class="back" href="../">← All tools</a>
+  <h1>Raise the EMI, or save in an RD and prepay?</h1>
+  <p class="mut" style="margin:8px 0 0">You have a fixed extra amount every month. Compare adding it to the EMI with saving it in a recurring deposit and paying the maturity amount into the loan.</p>
+  <div class="top">
+    <form class="in" id="f" autocomplete="off">
+      <h3>Loan today</h3>
+      <label for="p">Outstanding principal</label>
+      <div class="row"><span>₹</span><input id="p" type="number" inputmode="decimal" min="0" step="10000" value="5000000"></div>
+      <div class="hint num" id="pW"></div>
+      <label for="r">Loan interest rate</label>
+      <div class="row"><input id="r" type="number" inputmode="decimal" min="0" max="40" step="0.05" value="8.5"><span>% p.a.</span></div>
+      <label for="e">Current EMI</label>
+      <div class="row"><span>₹</span><input id="e" type="number" inputmode="decimal" min="0" step="100" value="43391"></div>
+      <h3>Extra money</h3>
+      <label for="x">Extra per month</label>
+      <div class="row"><span>₹</span><input id="x" type="number" inputmode="decimal" min="0" step="1000" value="30000"></div>
+      <h3>RD (scenario 1)</h3>
+      <label for="rd">RD interest rate</label>
+      <div class="row"><input id="rd" type="number" inputmode="decimal" min="0" max="20" step="0.05" value="7"><span>% p.a.</span></div>
+      <label for="m">RD tenure, then part-pay</label>
+      <div class="row"><input id="m" type="number" inputmode="numeric" min="1" max="120" step="1" value="6"><span>months</span></div>
+      <label for="t">Tax on RD interest (your slab)</label>
+      <div class="row"><select id="t"><option value="0">0%</option><option value="5">5%</option><option value="10">10%</option><option value="15">15%</option><option value="20">20%</option><option value="30" selected>30%</option></select><span>+ cess</span></div>
+      <p class="hint" style="margin-top:14px">Part-payments reduce the tenure; the EMI stays the same. RD interest compounds quarterly, as Indian banks do. Your entries stay in this browser.</p>
+    </form>
+
+    <div class="res" aria-live="polite">
+      <div class="cards" id="cards"></div>
+      <div class="verdict" id="verdict"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="border-top:2px solid var(--line)">
+  <h2>Loan balance over time</h2>
+  <div class="legend" style="margin-bottom:8px"><span><i style="background:var(--red)"></i>Higher EMI</span><span><i style="background:var(--blue)"></i>RD + part-payment</span><span><i style="background:var(--gray)"></i>No extra</span></div>
+  <div class="fig"><svg id="chart" role="img" aria-label="Outstanding balance for each scenario"></svg></div>
+</section>
+
+<section class="band" style="border-top:2px solid var(--line)">
+  <h2>Where the extra money goes, month by month</h2>
+  <p class="mut" style="margin:-6px 0 14px;font-size:14px">Interest each month is charged on the balance still outstanding, not on the original loan. Paying more doesn't raise that month's interest, so every extra rupee goes to principal. Green shows where the higher EMI pulls ahead.</p>
+  <div class="scroll"><table>
+    <thead><tr><th>Month</th><th>Higher EMI: paid</th><th>Interest</th><th>Principal</th><th>Balance</th><th>RD route: paid</th><th>Interest</th><th>Principal</th><th>Balance</th><th>RD balance</th></tr></thead>
+    <tbody id="mo"></tbody></table></div>
+</section>
+
+<section class="how"><div class="band">
+  <h2>Why the higher EMI usually wins</h2>
+  <p><b>An EMI is not interest on the full original amount.</b> Each month the bank charges <code>balance × rate ÷ 12</code>, and whatever is left of your payment reduces the balance. On ₹50 L at 8.5%, month one's interest is ₹35,417 whether you pay ₹43,391 or ₹73,391. With the higher EMI the extra ₹30,000 goes straight to principal, so next month's interest is charged on a smaller balance.</p>
+  <p><b>In the RD route, the loan balance doesn't fall faster until the RD matures.</b> For those months the loan keeps charging its rate on the full balance, while the RD earns a lower rate. Tax on RD interest widens the gap further.</p>
+  <p><b>What the RD route gives you is flexibility:</b> you can skip or break it in a tough month, and many banks won't easily reduce an EMI once it's raised. If that buffer matters to you, the extra interest shown above is what it costs. A home-loan overdraft (MaxGain-type) account gives both.</p>
+  <p class="mut" style="font-size:14px">Estimates only. Banks differ on daily interest, rounding, RD compounding, TDS and part-payment rules.</p>
+</div></section>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const inr=v=>(v<0?'−':'')+'₹'+Math.abs(Math.round(v)).toLocaleString('en-IN');
+const lakh=v=>{const a=Math.abs(v),s=v<0?'−':'';return a>=1e7?s+'₹'+(a/1e7).toFixed(2)+' Cr':a>=1e5?s+'₹'+(a/1e5).toFixed(2)+' L':inr(v)};
+const ym=n=>{const y=Math.floor(n/12),m=n%12;return (y?y+'y ':'')+(m||!y?m+'m':'')};
+const MAX=1200;
+
+// Mode 'none' | 'emi' | 'rd'
+function sim(P,r,E,X,mode,rdRate,M,tax){
+  if(E<=P*r+0.005)return null;
+  let b=P,n=0,I=0,bal=[P],rows=[],rdDep=[],rdGross=0,rdNet=0,rdTax=0,lumps=0;
+  const q=rdRate/400;
+  while(b>0.005&&n<MAX){
+    n++;
+    const it=b*r;
+    let want=mode==='emi'?E+X:E;
+    let pay=Math.min(want,b+it);
+    let pr=pay-it;b-=pr;
+    let row={n,pay,it,pr,lump:0,rdBal:0};
+    if(mode==='rd'){
+      rdDep.push(X);
+      if(rdDep.length===M||b<=0.005){
+        // Quarterly compounding: deposit made k months before maturity grows by (1+q)^(k/3)
+        const L=rdDep.length;let mat=0;
+        rdDep.forEach((d,i)=>{mat+=d*Math.pow(1+q,(L-i)/3)});
+        const dep=X*L,gi=mat-dep,tx=gi*tax/100,net=mat-tx;
+        rdGross+=gi;rdTax+=tx;rdNet+=gi-tx;
+        const use=Math.min(net,b);b-=use;row.lump=use;row.pr+=use;lumps+=use;
+        rdDep=[];
+      }else{
+        const L=rdDep.length;let v=0;rdDep.forEach((d,i)=>{v+=d*Math.pow(1+q,(L-i)/3)});row.rdBal=v;
+      }
+    }
+    I+=it;b=Math.max(b,0);row.bal=b;rows.push(row);bal.push(b);
+  }
+  return{n,interest:I,bal,rows,rdGross,rdTax,rdNet};
+}
+
+const ids=['p','r','e','x','rd','m','t'];
+try{const s=JSON.parse(localStorage.getItem('emiVsRd')||'null');if(s)ids.forEach(k=>{if(s[k]!=null)$(k).value=s[k]})}catch(e){}
+const g=k=>Math.max(0,parseFloat($(k).value)||0);
+
+let last=null;
+function render(){
+  const P=g('p'),R=g('r'),E=g('e'),X=g('x'),RD=g('rd'),M=Math.max(1,Math.round(g('m'))),T=g('t'),r=R/1200;
+  try{const o={};ids.forEach(k=>o[k]=$(k).value);localStorage.setItem('emiVsRd',JSON.stringify(o))}catch(e){}
+  $('pW').textContent=P?lakh(P)+' outstanding · this month’s interest '+inr(P*r):'';
+  const base=sim(P,r,E,0,'none'),A=sim(P,r,E,X,'emi'),B=sim(P,r,E,X,'rd',RD,M,T*1.04);
+  if(!base){
+    $('cards').innerHTML='';$('verdict').style.borderColor='var(--red)';
+    $('verdict').textContent=`Your current EMI doesn't cover this month's interest of ${inr(P*r)}.`;
+    $('mo').innerHTML='';$('chart').innerHTML='';last=null;return;
+  }
+  const card=(c,t,s,o,extra)=>`<div class="card" style="--c:${c}"><div class="t">${t}</div><div class="s">${s}</div>
+    <div class="big num">${Math.floor(o.n/12)}<small>yrs</small>${o.n%12}<small>mo</small></div>
+    <dl><dt>Total interest</dt><dd class="num">${lakh(o.interest)}</dd>
+    <dt>Saved vs no extra</dt><dd class="num">${lakh(base.interest-o.interest)} · ${ym(base.n-o.n)}</dd>${extra||''}</dl></div>`;
+  $('cards').innerHTML=
+    card('var(--red)','Scenario 2 · Higher EMI',`EMI ${inr(E)} → ${inr(E+X)}`,A)+
+    card('var(--blue)','Scenario 1 · RD + part-pay',`${inr(X)}/mo RD for ${M} mo, then prepay`,B,
+      `<dt>RD interest earned</dt><dd class="num">${lakh(B.rdGross)}</dd><dt>Tax on it</dt><dd class="num">${lakh(B.rdTax)}</dd>`)+
+    card('var(--gray)','No extra','Current EMI only',base);
+  const di=B.interest-A.interest,dm=B.n-A.n;
+  const v=$('verdict');
+  if(Math.abs(di)<1){v.style.borderColor='var(--amber)';v.textContent='Both scenarios cost about the same.'}
+  else if(di>0){v.style.borderColor='var(--green)';v.innerHTML=`Raising the EMI saves <span class="num">${lakh(di)}</span> more interest and closes the loan ${dm>0?ym(dm)+' sooner':'in the same month'}. That is roughly ${inr(di/Math.max(1,A.n/12))} a year, the price of the RD's flexibility.`}
+  else{v.style.borderColor='var(--blue)';v.innerHTML=`The RD route saves <span class="num">${lakh(-di)}</span> more. This happens only when the RD's after-tax return beats the loan rate.`}
+  // Month table: first 2 RD cycles
+  const N=Math.min(Math.max(M*2,12),A.n,B.n,60);
+  let h='';
+  for(let i=0;i<N;i++){
+    const a=A.rows[i],b=B.rows[i];
+    const lead=a.bal<b.bal-0.5;
+    h+=`<tr class="${b.lump?'pp':''}"><td>${i+1}</td><td class="num">${inr(a.pay)}</td><td class="num">${inr(a.it)}</td><td class="num">${inr(a.pr)}</td><td class="num ${lead?'hl':''}">${inr(a.bal)}</td>
+      <td class="num">${inr(b.pay)}${b.lump?' + '+inr(b.lump):''}</td><td class="num">${inr(b.it)}</td><td class="num">${inr(b.pr)}</td><td class="num">${inr(b.bal)}</td><td class="num">${b.lump?'paid in':inr(b.rdBal)}</td></tr>`;
+  }
+  $('mo').innerHTML=h;
+  last=[P,base,A,B];draw();
+}
+
+const svg=$('chart');
+function draw(){
+  if(!last)return;const[P,base,A,B]=last;
+  const W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return;
+  const L=W<520?44:64,Rr=16,T=12,Bm=30,w=W-L-Rr,h=H-T-Bm;
+  const N=Math.max(base.n,12);
+  const x=i=>L+i/N*w,y=v=>T+h-(P?v/P:0)*h;
+  const path=a=>a.map((v,i)=>(i?'L':'M')+x(i).toFixed(1)+','+y(v).toFixed(1)).join('');
+  let s='';
+  (W<520?[0,.5,1]:[0,.25,.5,.75,1]).forEach(f=>{s+=`<line x1="${L}" x2="${W-Rr}" y1="${y(P*f)}" y2="${y(P*f)}" stroke="var(--line)"/><text x="${L-8}" y="${y(P*f)+4}" text-anchor="end" font-size="12" fill="var(--mut)">${lakh(P*f).replace('₹','')}</text>`});
+  const st=N>240?5:N>96?2:1;
+  for(let yr=0;yr*12<=N;yr+=st)s+=`<text x="${x(yr*12)}" y="${H-8}" text-anchor="middle" font-size="12" fill="var(--mut)">${yr}y</text>`;
+  s+=`<path d="${path(base.bal)}" fill="none" stroke="var(--gray)" stroke-width="2.5" stroke-dasharray="6 5"/>`;
+  s+=`<path d="${path(B.bal)}" fill="none" stroke="var(--blue)" stroke-width="3" stroke-linejoin="round"/>`;
+  s+=`<path d="${path(A.bal)}" fill="none" stroke="var(--red)" stroke-width="4" stroke-linejoin="round"/>`;
+  s+=`<circle cx="${x(A.n)}" cy="${y(0)}" r="7" fill="var(--bg)" stroke="var(--red)" stroke-width="4"/><circle cx="${x(B.n)}" cy="${y(0)}" r="6" fill="var(--bg)" stroke="var(--blue)" stroke-width="3"/>`;
+  svg.innerHTML=s;
+}
+new ResizeObserver(draw).observe(svg);
+ids.forEach(k=>$(k).addEventListener('input',render));
+$('f').addEventListener('submit',ev=>ev.preventDefault());
+render();
+}
+</script>
+</body></html>
