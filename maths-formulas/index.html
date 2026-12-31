@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en-IN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Maths formula bench</title>
+<meta name="description" content="Interactive maths formulas for ICSE: area, perimeter and volume of every shape, equation solvers with working, a formula sheet and a marked practice test.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wght@400;500;700&family=Noto+Sans+Math&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#17100e);--ink:light-dark(#1c1512,#f6ece8);--soft:light-dark(#6a5850,#c0aaa1);--red:light-dark(#d23a24,#a52c1a);--tint:light-dark(#fdebe5,#2c1a15);--line:light-dark(#efc9bd,#4d2f27);--grid:light-dark(#fbdcd2,#2b1a16);--curve:light-dark(#d23a24,#ff8f79);--blue:light-dark(#0b4fc4,#8fb8ff);--onblue:light-dark(#fff,#0b1a33);--ok:light-dark(#0b6b4f,#7fdcb9)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Anek Latin",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.1;margin:0;font-weight:700}h2{font-size:28px}h3{font-size:20px}p{margin:0;max-width:68ch}
+math{font-family:"Noto Sans Math","STIX Two Math","Cambria Math",math;font-size:1.06em}
+.band{padding:22px max(4vw,16px)}.in{max-width:1240px;margin:auto}
+button,select,input{font:inherit;color:inherit;min-height:44px;border-radius:6px;border:1.5px solid var(--line);background:var(--bg);padding:6px 12px}
+input{font-size:17px;width:100%}select{width:100%}button{cursor:pointer}
+button.go{background:var(--blue);border-color:var(--blue);color:var(--onblue);font-weight:700;padding-inline:20px}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.sm{color:var(--soft);font-size:15px}
+.scroll{overflow-x:auto;padding-block:4px}main>section{scroll-margin-top:2000px}[hidden]{display:none!important}
+label{display:block;font-size:15px;color:var(--soft)}label>*{color:var(--ink);margin-top:2px}
+.ans{color:var(--blue);font-weight:700}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:var(--red);color:#fff;padding-top:20px!important;padding-bottom:0!important}
+header h1{font-size:clamp(32px,5vw,46px)}header .cls{margin:12px 0 14px;flex-wrap:nowrap}
+header button{flex:none;background:transparent;border-color:#ffffff80;color:#fff}
+header .cls button{min-width:44px}header .cls span{margin-right:4px}@media(max-width:480px){nav{justify-content:space-between}nav{gap:0}header nav button{font-size:15.5px;padding-inline:6px}header .cls{gap:5px}header .cls button{min-width:0;padding-inline:11px}}header button[aria-pressed=true]{background:#fff;color:#1c1512;border-color:#fff}
+nav{display:flex;gap:2px;overflow-x:auto}nav button{border:0;border-radius:8px 8px 0 0;font-weight:700;font-size:18px;padding-inline:14px}
+nav button[aria-pressed=true]{background:var(--bg);color:var(--ink)}
+header :focus-visible{outline-color:#fff;outline-offset:-4px}
+</style>
+<header class="band"><div class="in"><a href="../" style="display:inline-block;color:inherit;font-size:15px;padding:8px 0;text-decoration:underline;text-underline-offset:3px">← All tools</a><h1>Maths formula bench</h1>
+<div class="row scroll cls" id="cls" role="group" aria-label="Level"></div>
+<nav id="nav" aria-label="Sections"></nav></div></header>
+
+<style>
+#shapes .top{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;align-items:start}
+.paper{background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:18px 18px;border:1.5px solid var(--line);border-radius:8px}
+.paper svg{display:block;width:100%;height:auto;max-height:420px}
+svg text{font:600 15px "Anek Latin",sans-serif;fill:var(--blue);paint-order:stroke;stroke:var(--bg);stroke-width:5px;stroke-linejoin:round}
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+.inputs{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin:14px 0}
+input[type=range]{padding:0;border:0;min-height:28px;accent-color:var(--blue);background:none}
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:0 32px;margin-top:20px}
+.res>div{border-top:1.5px solid var(--line);padding:12px 0}.res b.v{font-size:24px;color:var(--blue);float:right;margin-left:10px}
+.res .m{overflow-x:auto;padding:3px 0}
+.find{background:var(--tint);border-radius:8px;padding:14px;margin-top:4px}.find .big{font-size:26px}
+@media(max-width:760px){#shapes .top{grid-template-columns:minmax(0,1fr);gap:14px}.paper svg{max-height:300px}}
+</style>
+<main>
+<section id="shapes" class="band"><div class="in">
+<div class="pick"><label>Shape<select id="shape"></select></label><label>Value of π<select id="pi"><option value="22/7">22/7 (ICSE)</option><option value="3.14">3.14</option><option value="pi">3.14159…</option></select></label></div>
+<div class="top"><div class="paper" id="fig"></div>
+<div><h2 id="sname"></h2><div class="row" style="margin-top:10px" role="group" aria-label="Mode"><button id="m1">Find everything</button><button id="m2">Find a missing side</button></div>
+<div id="spanel"></div></div></div>
+<div class="res" id="res" aria-live="polite"></div></div></section>
+
+<style>
+.eq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:16px}.eq ol{margin:8px 0 0;padding:0;list-style-position:inside}.eq li{padding:5px 0;overflow-x:auto}
+.shown{font-size:24px;margin:12px 0;overflow-x:auto}.eq .inputs{grid-template-columns:repeat(auto-fit,minmax(84px,1fr))}
+.out{background:var(--tint);border-radius:8px;padding:12px 14px;margin:12px 0;font-size:20px;overflow-x:auto}
+@media(max-width:760px){.eq{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="equations" class="band" hidden><div class="in"><h2>Equation solver</h2>
+<div class="row" id="eqt" style="margin-top:12px" role="group" aria-label="Equation type"></div>
+<div class="eq"><div><p id="eqd"></p><div class="shown" id="eqs"></div><div class="inputs" id="eqi"></div><div class="out" id="eqo" aria-live="polite"></div><div class="paper" id="eqg"></div></div>
+<div><h3>Working</h3><ol id="eqw"></ol></div></div></div></section>
+
+<style>
+.tools{display:grid;grid-template-columns:2fr 1.4fr auto;gap:10px;margin:14px 0;align-items:end}
+.grp{margin-top:26px}.grp>h3{border-bottom:3px solid var(--red);padding-bottom:6px}
+.fl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:0 32px}
+.f{border-bottom:1.5px solid var(--line);padding:11px 0}.f .m{font-size:19px;overflow-x:auto;overflow-y:hidden;padding:4px 0}
+.f .t{display:flex;justify-content:space-between;gap:8px;align-items:start}.f .t button{white-space:nowrap;flex:none;min-height:44px;margin:-8px 0;border:0;color:var(--blue);font-weight:700;padding:4px}
+.cover{width:100%;text-align:left;border-style:dashed;color:var(--soft)}
+.calc{background:var(--tint);border-radius:8px;padding:10px 12px;margin-top:6px}.calc .inputs{grid-template-columns:repeat(auto-fit,minmax(76px,1fr));margin:4px 0 8px}
+table{border-collapse:collapse;width:100%;max-width:640px}td,th{border:1.5px solid var(--line);padding:6px;text-align:center}
+@media(max-width:600px){.tools{grid-template-columns:1fr 1fr}.tools label:first-child{grid-column:1/-1}td,th{padding:6px 2px;font-size:15px}}
+</style>
+<section id="formulas" class="band" hidden><div class="in"><h2>Formula sheet</h2>
+<div class="tools"><label>Search<input id="fs" type="search" placeholder="cone, slope, interest"></label><label>Topic<select id="ft"></select></label><button id="fh">Hide formulas</button></div>
+<p class="sm" id="fc"></p><div id="flist"></div></div></section>
+
+<section id="today" class="band" hidden><div class="in"><h2 id="td"></h2><p class="sm" id="tn" style="margin:6px 0 10px"></p><div class="fl" id="tl"></div>
+<div class="row" style="margin-top:18px"><button class="go" id="tgo">Start today's 5 questions</button><button id="tmore">Show another set</button></div></div></section>
+
+<style>
+.set{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0;align-items:end}
+.card{max-width:760px}.qq{font-size:21px;line-height:1.4;margin:14px 0}.qq+.paper{max-width:420px;margin-bottom:14px}.opts{display:grid;gap:8px}.opts button{text-align:left;overflow-x:auto;padding:10px 14px}
+.opts .r{border:2.5px solid var(--ok);background:var(--tint)}.opts .w{border:2.5px solid var(--red);text-decoration:line-through}
+.fb{background:var(--tint);border-radius:8px;padding:14px;margin:14px 0}.fb>div{padding:4px 0;overflow-x:auto}.fb h3.y{color:var(--ok)}.fb h3.n{color:light-dark(#b52a16,#ff9d8a)}
+.dots{display:flex;gap:4px}.dots i{flex:1;height:8px;border-radius:4px;background:var(--line)}.dots .y{background:var(--ok)}.dots .n{background:var(--red)}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) 64px;gap:10px;align-items:center;padding:6px 0}.bar span i{display:block;height:14px;background:var(--blue);border-radius:3px}.bar span{background:var(--tint);border-radius:3px}
+.score{font-size:52px;font-weight:700;line-height:1.1}
+</style>
+<section id="tester" class="band" hidden><div class="in"><div id="tset"><h2>Test yourself</h2><div class="set">
+<label>Topic<select id="tt"></select></label><label>Difficulty<select id="tv"><option value="0">Standard</option><option value="1">Harder, multi-step</option></select></label><label>Questions<select id="tc"><option>5</option><option selected>10</option><option>20</option></select></label><button class="go" id="start">Start</button></div>
+<p class="sm">Use π = 22/7 and round to 2 decimal places. Fractions such as 3/4 are accepted.</p></div>
+<div id="quiz" class="card"></div><div id="hist" class="card"></div></div></section>
+</main>
+<footer class="band sm"><div class="in">Shapes marked “extra” are outside the ICSE board syllabus. Scores stay on this device.</div></footer>
+<script>
+{
+'use strict';
+const $=i=>document.getElementById(i),TX={pi:'π',theta:'θ',alpha:'α',beta:'β',Delta:'Δ'};
+/* ---------- small maths language: parse, evaluate, draw as MathML ---------- */
+const FN=['sqrt','cbrt','sin','cos','tan','sec','cosec','cot','log','sum','bar'],cache={};
+function parse(s){if(cache[s])return cache[s];
+ const t=s.match(/"[^"]*"|\d+\.?\d*|[A-Za-z]+(?:_[A-Za-z0-9]+)?|=>|<=|>=|!=|\+-|[-+*\/^()=<>,:~]/g);let i=0;
+ const REL=['=','<','>','<=','>=','!=','~','=>',':'];
+ const rel=()=>{const x=[add()],o=[];while(REL.includes(t[i])){o.push(t[i++]);x.push(add())}return o.length?{k:'r',o,x}:x[0]};
+ const list=()=>{const x=[rel()];while(t[i]===','){i++;x.push(rel())}return x.length>1?{k:'l',x}:x[0]};
+ const add=()=>{let a=mul();while(['+','-','+-'].includes(t[i])){const o=t[i++];a={k:'b',o,a,b:mul()}}return a};
+ const mul=()=>{let a=un();while(t[i]==='*'||t[i]==='/'){const o=t[i++];a={k:'b',o,a,b:un()}}if(t[i]&&t[i][0]==='"')a={k:'j',a,b:atom()};return a};
+ const un=()=>t[i]==='-'?(i++,{k:'u',a:un()}):pow();
+ const pow=()=>{const a=atom();if(t[i]==='^'){i++;return{k:'b',o:'^',a,b:un()}}return a};
+ const atom=()=>{const c=t[i++];if(c==='('){const a=list();i++;return{k:'p',a}}if(c[0]==='"'){const a={k:'t',s:c.slice(1,-1)};return t[i]&&/^[\w(]/.test(t[i])?{k:'j',a,b:mul()}:a}if(/^\d/.test(c))return{k:'n',v:+c};
+  if(FN.includes(c)&&t[i]==='('){i++;const a=list();i++;return{k:'f',f:c,a}}return t[i]==='('?{k:'j',a:{k:'v',n:c},b:atom()}:{k:'v',n:c}};
+ const r=list();if(i<t.length)throw Error('parse '+s);return cache[s]=r}
+let piMode='22/7';const PI=()=>piMode==='22/7'?22/7:piMode==='3.14'?3.14:Math.PI;
+const D=Math.PI/180;
+function ev(n,e){if(typeof n==='string')n=parse(n);switch(n.k){case'n':return n.v;case'v':if(n.n==='pi')return PI();if(!(n.n in e))throw Error('no '+n.n);return e[n.n];case'p':return ev(n.a,e);case'u':return-ev(n.a,e);
+ case'r':return ev(n.x[1],e);
+ case'f':{const x=ev(n.a,e);return{sqrt:Math.sqrt,cbrt:Math.cbrt,sin:x=>Math.sin(x*D),cos:x=>Math.cos(x*D),tan:x=>Math.tan(x*D),sec:x=>1/Math.cos(x*D),cosec:x=>1/Math.sin(x*D),cot:x=>1/Math.tan(x*D),log:Math.log10}[n.f](x)}
+ case'b':{const a=ev(n.a,e),b=ev(n.b,e);return n.o==='+'?a+b:n.o==='-'?a-b:n.o==='*'?a*b:n.o==='/'?a/b:Math.pow(a,b)}}throw Error('ev '+n.k)}
+function vars(n,s=new Set){if(typeof n==='string')n=parse(n);if(n.k==='v'&&n.n!=='pi')s.add(n.n);for(const c of[n.a,n.b,...(n.x||[])])c&&vars(c,s);return s}
+const rd=x=>Math.round((x+Number.EPSILON*Math.sign(x))*100)/100;
+const fmt=x=>!isFinite(x)?'–':(Object.is(rd(x),-0)?0:rd(x)).toLocaleString('en-IN',{maximumFractionDigits:2}).replace('-','−');
+const mo=o=>`<mo>${{'*':'×','-':'−','+-':'±','<':'&lt;','>':'&gt;','<=':'≤','>=':'≥','!=':'≠','~':'≈','=>':'⇒'}[o]||o}</mo>`;
+const greek=n=>n.length===1||TX[n];
+function mv(n){const[p,q]=n.split('_'),b=greek(p)?`<mi>${TX[p]||p}</mi>`:`<mi mathvariant="normal">${p}</mi>`;return q?`<msub>${b}<${/\d/.test(q)?'mn':'mi'}>${q}</${/\d/.test(q)?'mn':'mi'}></msub>`:b}
+const strip=n=>n.k==='p'?n.a:n;
+function edge(n,e,side){switch(n.k){case'n':return'num';case't':return'word';case'v':if(e&&n.n==='pi')return piMode==='22/7'?'frac':piMode==='pi'?'var':'num';if(e&&n.n in e)return e[n.n]<0?'none':'num';return greek(n.n.split('_')[0])?'var':'word';
+ case'b':return n.o==='/'?'frac':n.o==='^'?(side==='a'?edge(n.a,e,side):edge(n.a,e,side)==='num'?'num':'none'):edge(n[side],e,side);case'p':return n.a.o==='/'?'frac':'none'}return'none'}
+function mm(n,e){const w=x=>`<mrow>${x}</mrow>`;switch(n.k){
+ case'n':return`<mn>${n.v}</mn>`;case't':return`<mtext>${n.s.replace(/ /g,'&#160;')}</mtext>`;
+ case'v':if(e&&n.n==='pi')return piMode==='22/7'?'<mfrac><mn>22</mn><mn>7</mn></mfrac>':piMode==='3.14'?'<mn>3.14</mn>':'<mi>π</mi>';if(e&&n.n in e)return e[n.n]<0?`<mrow><mo>(</mo><mn>${fmt(e[n.n])}</mn><mo>)</mo></mrow>`:`<mn>${fmt(e[n.n])}</mn>`;return mv(n.n);
+ case'j':return mm(n.a,e)+mm(n.b,e);
+ case'p':if(n.a.o==='/')return mm(n.a,e);return w(`<mo>(</mo>${mm(n.a,e)}<mo>)</mo>`);case'u':return w(`<mo>−</mo>${mm(n.a,e)}`);
+ case'l':return n.x.map(x=>mm(x,e)).join('<mo>,</mo><mspace width=".4em"/>');
+ case'r':return n.x.map((x,i)=>(i?mo(n.o[i-1]):'')+mm(x,e)).join('');
+ case'f':{const a=mm(n.a,e);if(n.f==='sqrt')return`<msqrt>${a}</msqrt>`;if(n.f==='cbrt')return`<mroot>${w(a)}<mn>3</mn></mroot>`;if(n.f==='bar')return`<mover>${w(a)}<mo>¯</mo></mover>`;
+  if(n.f==='sum')return w(`<mo>Σ</mo>${a}`);const s='vnt'.includes(n.a.k);return w(`<mi>${n.f}</mi>${s?'<mspace width=".15em"/>'+a+(e&&n.a.k==='v'&&n.a.n in e?'<mo>°</mo>':''):`<mo>(</mo>${a}<mo>)</mo>`}`)}
+ case'b':if(n.o==='/')return`<mfrac>${w(mm(strip(n.a),e))}${w(mm(strip(n.b),e))}</mfrac>`;
+  if(n.o==='^'){if(n.a.k==='f'&&!['sqrt','cbrt','sum','bar'].includes(n.a.f))return w(`<msup><mi>${n.a.f}</mi>${w(mm(n.b,e))}</msup><mspace width=".15em"/>${mm(n.a.a,e)}`);return`<msup>${n.a.k==='p'?w(`<mo>(</mo>${mm(n.a.a,e)}<mo>)</mo>`):w(mm(n.a,e))}${w(mm(strip(n.b),e))}</msup>`}
+  if(n.o==='*'){const r=edge(n.b,e,'a'),l=edge(n.a,e,'b'),x=r==='num'||r==='frac'||r==='word'||l==='word';return mm(n.a,e)+(x?mo('*'):n.b.k==='f'?'<mspace width=".12em"/>':'')+mm(n.b,e)}
+  return mm(n.a,e)+mo(n.o)+mm(n.b,e)}}
+const M=(s,e)=>`<math>${mm(parse(s),e)}</math>`;
+const T=(h,e)=>h.replace(/`([^`]+)`/g,(_,x)=>M(x,e));
+/* ---------- shapes ---------- */
+const S3='sqrt(3)';
+/* params: key|name|start ; q: key|name|expr|dim, inverses */
+const P=s=>s.split(',').map(x=>{const[k,n,v]=x.split('|');return{k,n,v:+v}});
+const Q=(k,n,e,d,inv={})=>({k,n,e,d,inv});
+const arc=(cx,cy,rx,ry,a,b)=>{const r=[];for(let i=0;i<=48;i++){const t=(a+(b-a)*i/48)*D;r.push([cx+rx*Math.cos(t),cy+ry*Math.sin(t)])}return r};
+const F=(...p)=>({F:p}),L=(p,d)=>({S:p,d}),Dm=(a,b,k,at=.5)=>({D:[a,b],k,at});
+const ell=.26;
+const SH=[
+{id:'square',n:'Square',c:[5],p:P('a|side|7'),q:[Q('P','Perimeter','4*a',1,{a:'P/4'}),Q('A','Area','a^2',2,{a:'sqrt(A)'}),Q('d','Diagonal','a*sqrt(2)',1,{a:'d/sqrt(2)'})],g:p=>[F([0,0],[p.a,0],[p.a,p.a],[0,p.a]),L([[0,0],[p.a,p.a]],1),Dm([0,0],[p.a,0],'a')]},
+{id:'rectangle',n:'Rectangle',c:[5],p:P('l|length|12,b|breadth|7'),q:[Q('P','Perimeter','2*(l+b)',1,{l:'P/2-b',b:'P/2-l'}),Q('A','Area','l*b',2,{l:'A/b',b:'A/l'}),Q('d','Diagonal','sqrt(l^2+b^2)',1,{l:'sqrt(d^2-b^2)',b:'sqrt(d^2-l^2)'})],g:p=>[F([0,0],[p.l,0],[p.l,p.b],[0,p.b]),L([[0,0],[p.l,p.b]],1),Dm([0,0],[p.l,0],'l'),Dm([p.l,0],[p.l,p.b],'b')]},
+{id:'triangle',n:'Triangle (base and height)',s:'triangle',c:[7],p:P('b|base|12,h|height|8'),q:[Q('A','Area','1/2*b*h',2,{b:'2*A/h',h:'2*A/b'})],g:p=>[F([0,0],[p.b,0],[p.b*.35,p.h]),L([[p.b*.35,0],[p.b*.35,p.h]],1),Dm([0,0],[p.b,0],'b'),Dm([p.b*.35,p.h],[p.b*.35,0],'h')]},
+{id:'right-triangle',n:'Right-angled triangle',s:'right-angled triangle',c:[7,9],p:P('b|base|8,p|perpendicular|6'),q:[Q('H','Hypotenuse','sqrt(p^2+b^2)',1,{b:'sqrt(H^2-p^2)',p:'sqrt(H^2-b^2)'}),Q('A','Area','1/2*b*p',2,{b:'2*A/p',p:'2*A/b'}),Q('P','Perimeter','b+p+H',1)],g:p=>{const s=Math.min(p.b,p.p)*.12;return[F([0,0],[p.b,0],[0,p.p]),L([[s,0],[s,s],[0,s]]),Dm([0,0],[p.b,0],'b'),Dm([0,p.p],[0,0],'p'),Dm([p.b,0],[0,p.p],'H')]}},
+{id:'heron',n:'Triangle from three sides',s:'triangle',c:[9],p:P('a|side a|13,b|side b|14,c|side c|15'),q:[Q('P','Perimeter','a+b+c',1,{a:'P-b-c',b:'P-a-c',c:'P-a-b'}),Q('s','Semi-perimeter','(a+b+c)/2',1),Q('A','Area (Heron)','sqrt(s*(s-a)*(s-b)*(s-c))',2),Q('h_b','Height on side b','2*A/b',1)],raw:1,g:p=>{const x=(p.c**2+p.b**2-p.a**2)/(2*p.b),y=Math.sqrt(Math.max(0,p.c**2-x*x));return[F([0,0],[p.b,0],[x,y]),Dm([0,0],[p.b,0],'b'),Dm([p.b,0],[x,y],'a'),Dm([x,y],[0,0],'c')]},bad:p=>p.a+p.b<=p.c||p.b+p.c<=p.a||p.a+p.c<=p.b?'Two sides together must be longer than the third side.':''},
+{id:'equilateral',n:'Equilateral triangle',c:[9],p:P('a|side|10'),q:[Q('P','Perimeter','3*a',1,{a:'P/3'}),Q('h','Height',S3+'/2*a',1,{a:'2*h/'+S3}),Q('A','Area',S3+'/4*a^2',2,{a:'sqrt(4*A/'+S3+')'})],g:p=>{const h=p.a*.866;return[F([0,0],[p.a,0],[p.a/2,h]),L([[p.a/2,0],[p.a/2,h]],1),Dm([0,0],[p.a,0],'a'),Dm([p.a/2,h],[p.a/2,0],'h')]}},
+{id:'isosceles',n:'Isosceles triangle',c:[9],p:P('a|equal side|13,b|base|10'),q:[Q('P','Perimeter','2*a+b',1,{a:'(P-b)/2',b:'P-2*a'}),Q('h','Height','sqrt(a^2-b^2/4)',1,{a:'sqrt(h^2+b^2/4)',b:'2*sqrt(a^2-h^2)'}),Q('A','Area','b/4*sqrt(4*a^2-b^2)',2)],raw:1,g:p=>{const h=Math.sqrt(Math.max(0,p.a**2-p.b**2/4));return[F([0,0],[p.b,0],[p.b/2,h]),L([[p.b/2,0],[p.b/2,h]],1),Dm([0,0],[p.b,0],'b'),Dm([p.b,0],[p.b/2,h],'a'),Dm([p.b/2,h],[0,0],'a')]},bad:p=>2*p.a<=p.b?'The two equal sides together must be longer than the base.':''},
+{id:'parallelogram',n:'Parallelogram',c:[7],p:P('b|base|12,a|slant side|7,h|height|6'),q:[Q('A','Area','b*h',2,{b:'A/h',h:'A/b'}),Q('P','Perimeter','2*(a+b)',1,{a:'P/2-b',b:'P/2-a'})],raw:1,g:p=>{const x=Math.sqrt(Math.max(0,p.a**2-p.h**2));return[F([0,0],[p.b,0],[p.b+x,p.h],[x,p.h]),L([[x,0],[x,p.h]],1),Dm([0,0],[p.b,0],'b'),Dm([p.b,0],[p.b+x,p.h],'a'),Dm([x,p.h],[x,0],'h')]},bad:p=>p.a<p.h?'The slant side cannot be shorter than the height.':''},
+{id:'rhombus',n:'Rhombus',c:[8],p:P('d_1|diagonal 1|16,d_2|diagonal 2|12'),q:[Q('A','Area','1/2*d_1*d_2',2,{d_1:'2*A/d_2',d_2:'2*A/d_1'}),Q('a','Side','1/2*sqrt(d_1^2+d_2^2)',1,{d_1:'sqrt(4*a^2-d_2^2)',d_2:'sqrt(4*a^2-d_1^2)'}),Q('P','Perimeter','4*a',1)],g:p=>{const x=p.d_1/2,y=p.d_2/2;return[F([-x,0],[0,-y],[x,0],[0,y]),L([[-x,0],[x,0]],1),L([[0,-y],[0,y]],1),Dm([-x,0],[x,0],'d_1',.72),Dm([0,y],[0,-y],'d_2',.3)]}},
+{id:'trapezium',n:'Trapezium',c:[8],p:P('a|parallel side 1|8,b|parallel side 2|14,h|height|6'),q:[Q('A','Area','1/2*(a+b)*h',2,{a:'2*A/h-b',b:'2*A/h-a',h:'2*A/(a+b)'})],g:p=>{const x=(p.b-p.a)*.4;return[F([0,0],[p.b,0],[x+p.a,p.h],[x,p.h]),L([[x+p.a*.3,0],[x+p.a*.3,p.h]],1),Dm([0,0],[p.b,0],'b'),Dm([x+p.a,p.h],[x,p.h],'a'),Dm([x+p.a*.3,p.h],[x+p.a*.3,0],'h')]}},
+{id:'kite',n:'Kite',c:[8],p:P('d_1|long diagonal|18,d_2|short diagonal|10'),q:[Q('A','Area','1/2*d_1*d_2',2,{d_1:'2*A/d_2',d_2:'2*A/d_1'})],g:p=>{const y=p.d_2/2,x=p.d_1;return[F([0,0],[x*.32,-y],[x,0],[x*.32,y]),L([[0,0],[x,0]],1),L([[x*.32,-y],[x*.32,y]],1),Dm([0,0],[x,0],'d_1',.6),Dm([x*.32,y],[x*.32,-y],'d_2',.32)]}},
+{id:'quadrilateral',n:'Any quadrilateral',s:'quadrilateral',c:[8],p:P('d|diagonal|16,h_1|offset 1|6,h_2|offset 2|5'),q:[Q('A','Area','1/2*d*(h_1+h_2)',2,{d:'2*A/(h_1+h_2)',h_1:'2*A/d-h_2',h_2:'2*A/d-h_1'})],g:p=>[F([0,0],[p.d*.62,-p.h_2],[p.d,0],[p.d*.35,p.h_1]),L([[0,0],[p.d,0]],1),L([[p.d*.35,0],[p.d*.35,p.h_1]],1),L([[p.d*.62,0],[p.d*.62,-p.h_2]],1),Dm([0,0],[p.d,0],'d',.8),Dm([p.d*.35,p.h_1],[p.d*.35,0],'h_1'),Dm([p.d*.62,0],[p.d*.62,-p.h_2],'h_2')]},
+{id:'hexagon',n:'Regular hexagon',c:[9],p:P('a|side|6'),q:[Q('P','Perimeter','6*a',1,{a:'P/6'}),Q('A','Area','3*'+S3+'/2*a^2',2,{a:'sqrt(2*A/(3*'+S3+'))'})],g:p=>{const v=[0,1,2,3,4,5].map(i=>[p.a*Math.cos(i*60*D),p.a*Math.sin(i*60*D)]);return[F(...v),L([v[0],v[3]],1),L([v[1],v[4]],1),L([v[2],v[5]],1),Dm(v[4],v[5],'a')]}},
+{id:'circle',n:'Circle',c:[7],p:P('r|radius|7'),q:[Q('d','Diameter','2*r',1,{r:'d/2'}),Q('C','Circumference','2*pi*r',1,{r:'C/(2*pi)'}),Q('A','Area','pi*r^2',2,{r:'sqrt(A/pi)'})],g:p=>[F(...arc(0,0,p.r,p.r,0,360)),Dm([0,0],[p.r,0],'r')]},
+{id:'semicircle',n:'Semicircle',c:[7],p:P('r|radius|7'),q:[Q('A','Area','1/2*pi*r^2',2,{r:'sqrt(2*A/pi)'}),Q('P','Perimeter (with diameter)','pi*r+2*r',1,{r:'P/(pi+2)'})],g:p=>[F(...arc(0,0,p.r,p.r,0,180)),Dm([0,0],[p.r,0],'r')]},
+{id:'quadrant',n:'Quadrant',c:[7],p:P('r|radius|14'),q:[Q('A','Area','1/4*pi*r^2',2,{r:'sqrt(4*A/pi)'}),Q('P','Perimeter','1/2*pi*r+2*r',1,{r:'P/(pi/2+2)'})],g:p=>[F([0,0],...arc(0,0,p.r,p.r,0,90)),Dm([0,0],[p.r,0],'r')]},
+{id:'ring',n:'Circular ring',c:[7],p:P('R|outer radius|14,r|inner radius|7'),q:[Q('w','Width','R-r',1,{R:'r+w',r:'R-w'}),Q('A','Area','pi*(R^2-r^2)',2,{R:'sqrt(A/pi+r^2)',r:'sqrt(R^2-A/pi)'})],g:p=>[F(...arc(0,0,p.R,p.R,0,360)),{H:arc(0,0,p.r,p.r,0,360)},Dm([0,0],[p.r,0],'r'),Dm([p.R*Math.cos(130*D),p.R*Math.sin(130*D)],[0,0],'R')],bad:p=>p.r>=p.R?'The inner radius must be smaller than the outer radius.':''},
+{id:'sector',n:'Sector of a circle',c:[10],x:1,p:P('r|radius|21,theta|angle in degrees|60'),q:[Q('L','Arc length','theta/360*2*pi*r',1,{r:'360*L/(theta*2*pi)',theta:'360*L/(2*pi*r)'}),Q('A','Area','theta/360*pi*r^2',2,{r:'sqrt(360*A/(theta*pi))',theta:'360*A/(pi*r^2)'}),Q('P','Perimeter','L+2*r',1)],raw:1,g:p=>[F([0,0],...arc(0,0,p.r,p.r,0,Math.min(p.theta,360))),L(arc(0,0,p.r*.2,p.r*.2,0,p.theta)),Dm([p.r*.2,0],[p.r*.2*Math.cos(p.theta*D),p.r*.2*Math.sin(p.theta*D)],'theta'),Dm([0,0],[p.r,0],'r')],bad:p=>p.theta>=360?'The angle must be less than 360°.':''},
+{id:'cube',n:'Cube',d3:1,c:[5,8],p:P('a|edge|5'),q:[Q('V','Volume','a^3',3,{a:'cbrt(V)'}),Q('LSA','Lateral surface area (4 walls)','4*a^2',2,{a:'sqrt(LSA/4)'}),Q('TSA','Total surface area','6*a^2',2,{a:'sqrt(TSA/6)'}),Q('d','Longest diagonal',S3+'*a',1,{a:'d/'+S3})],g:p=>box(p.a,p.a,p.a,'a')},
+{id:'cuboid',n:'Cuboid',d3:1,c:[5,8],p:P('l|length|12,b|breadth|8,h|height|6'),q:[Q('V','Volume','l*b*h',3,{l:'V/(b*h)',b:'V/(l*h)',h:'V/(l*b)'}),Q('LSA','Lateral surface area (4 walls)','2*h*(l+b)',2,{h:'LSA/(2*(l+b))',l:'LSA/(2*h)-b',b:'LSA/(2*h)-l'}),Q('TSA','Total surface area','2*(l*b+b*h+h*l)',2,{h:'(TSA/2-l*b)/(l+b)',l:'(TSA/2-b*h)/(b+h)',b:'(TSA/2-l*h)/(l+h)'}),Q('d','Longest diagonal','sqrt(l^2+b^2+h^2)',1,{h:'sqrt(d^2-l^2-b^2)',l:'sqrt(d^2-b^2-h^2)',b:'sqrt(d^2-l^2-h^2)'})],g:p=>box(p.l,p.b,p.h,'l','b','h')},
+{id:'cylinder',n:'Cylinder',d3:1,c:[8,10],p:P('r|radius|7,h|height|10'),q:[Q('V','Volume','pi*r^2*h',3,{r:'sqrt(V/(pi*h))',h:'V/(pi*r^2)'}),Q('CSA','Curved surface area','2*pi*r*h',2,{r:'CSA/(2*pi*h)',h:'CSA/(2*pi*r)'}),Q('TSA','Total surface area','2*pi*r*(r+h)',2,{h:'TSA/(2*pi*r)-r',r:'(sqrt(h^2+2*TSA/pi)-h)/2'})],g:p=>[F(...arc(0,p.h,p.r,p.r*ell,0,180),...arc(0,0,p.r,p.r*ell,180,360)),L(arc(0,p.h,p.r,p.r*ell,180,360)),L(arc(0,0,p.r,p.r*ell,0,180),1),Dm([0,p.h],[p.r,p.h],'r'),Dm([p.r,0],[p.r,p.h],'h')]},
+{id:'hollow-cylinder',n:'Hollow cylinder (pipe)',s:'hollow cylinder',d3:1,c:[10],p:P('R|outer radius|7,r|inner radius|5,h|height|14'),q:[Q('V','Volume of material','pi*(R^2-r^2)*h',3,{h:'V/(pi*(R^2-r^2))',R:'sqrt(V/(pi*h)+r^2)',r:'sqrt(R^2-V/(pi*h))'}),Q('CSA','Curved surface, inside and outside','2*pi*(R+r)*h',2,{h:'CSA/(2*pi*(R+r))',R:'CSA/(2*pi*h)-r',r:'CSA/(2*pi*h)-R'}),Q('TSA','Total surface area','2*pi*(R+r)*(h+R-r)',2,{h:'TSA/(2*pi*(R+r))-R+r'})],g:p=>[F(...arc(0,p.h,p.R,p.R*ell,0,180),...arc(0,0,p.R,p.R*ell,180,360)),{H:arc(0,p.h,p.r,p.r*ell,0,360)},L(arc(0,p.h,p.R,p.R*ell,180,360)),L(arc(0,0,p.R,p.R*ell,0,180),1),Dm([0,p.h],[p.r,p.h],'r'),Dm([0,0],[-p.R,0],'R'),Dm([p.R,0],[p.R,p.h],'h')],bad:p=>p.r>=p.R?'The inner radius must be smaller than the outer radius.':''},
+{id:'cone',n:'Cone',d3:1,c:[10],p:P('r|radius|7,h|height|24'),q:[Q('l','Slant height','sqrt(r^2+h^2)',1,{h:'sqrt(l^2-r^2)',r:'sqrt(l^2-h^2)'}),Q('V','Volume','1/3*pi*r^2*h',3,{h:'3*V/(pi*r^2)',r:'sqrt(3*V/(pi*h))'}),Q('CSA','Curved surface area','pi*r*l',2,{h:'sqrt((CSA/(pi*r))^2-r^2)'}),Q('TSA','Total surface area','pi*r*(l+r)',2,{h:'sqrt((TSA/(pi*r)-r)^2-r^2)'})],g:p=>[F([0,p.h],...arc(0,0,p.r,p.r*ell,180,360)),L(arc(0,0,p.r,p.r*ell,0,180),1),L([[0,0],[0,p.h]],1),Dm([0,0],[p.r,0],'r'),Dm([0,p.h],[0,0],'h'),Dm([p.r,0],[0,p.h],'l')]},
+{id:'sphere',n:'Sphere',d3:1,c:[10],p:P('r|radius|7'),q:[Q('V','Volume','4/3*pi*r^3',3,{r:'cbrt(3*V/(4*pi))'}),Q('SA','Surface area','4*pi*r^2',2,{r:'sqrt(SA/(4*pi))'})],g:p=>[F(...arc(0,0,p.r,p.r,0,360)),L(arc(0,0,p.r,p.r*ell,180,360)),L(arc(0,0,p.r,p.r*ell,0,180),1),Dm([0,0],[p.r,0],'r')]},
+{id:'hemisphere',n:'Hemisphere',d3:1,c:[10],p:P('r|radius|7'),q:[Q('V','Volume','2/3*pi*r^3',3,{r:'cbrt(3*V/(2*pi))'}),Q('CSA','Curved surface area','2*pi*r^2',2,{r:'sqrt(CSA/(2*pi))'}),Q('TSA','Total surface area (solid)','3*pi*r^2',2,{r:'sqrt(TSA/(3*pi))'})],g:p=>[F(...arc(0,0,p.r,p.r*ell,0,180),...arc(0,0,p.r,p.r,180,360)),L(arc(0,0,p.r,p.r*ell,180,360)),Dm([0,0],[p.r,0],'r')]},
+{id:'hollow-sphere',n:'Hollow sphere (shell)',s:'hollow sphere',d3:1,c:[10],p:P('R|outer radius|7,r|inner radius|5'),q:[Q('V','Volume of material','4/3*pi*(R^3-r^3)',3,{R:'cbrt(3*V/(4*pi)+r^3)',r:'cbrt(R^3-3*V/(4*pi))'}),Q('SA','Outer surface area','4*pi*R^2',2,{R:'sqrt(SA/(4*pi))'})],g:p=>[F(...arc(0,0,p.R,p.R,0,360)),{H:arc(0,0,p.r,p.r,0,360)},Dm([0,0],[p.r,0],'r'),Dm([p.R*Math.cos(130*D),p.R*Math.sin(130*D)],[0,0],'R')],bad:p=>p.r>=p.R?'The inner radius must be smaller than the outer radius.':''},
+{id:'cone-hemisphere',n:'Cone on a hemisphere (toy)',s:'solid made of a cone on a hemisphere of the same radius',d3:1,c:[10],p:P('r|common radius|7,h|cone height|24'),q:[Q('V','Volume','1/3*pi*r^2*h+2/3*pi*r^3',3,{h:'3*V/(pi*r^2)-2*r'}),Q('l','Slant height of cone','sqrt(r^2+h^2)',1,{h:'sqrt(l^2-r^2)'}),Q('SA','Surface area','pi*r*l+2*pi*r^2',2)],g:p=>[F([0,p.h],...arc(0,0,p.r,p.r,180,360)),L(arc(0,0,p.r,p.r*ell,180,360)),L(arc(0,0,p.r,p.r*ell,0,180),1),L([[0,0],[0,p.h]],1),Dm([0,0],[p.r,0],'r'),Dm([0,p.h],[0,0],'h'),Dm([p.r,0],[0,p.h],'l')]},
+{id:'capsule',n:'Cylinder with two hemispheres (capsule)',s:'cylinder with a hemisphere on each end',d3:1,c:[10],p:P('r|common radius|7,h|cylinder height|20'),q:[Q('V','Volume','pi*r^2*h+4/3*pi*r^3',3,{h:'V/(pi*r^2)-4*r/3'}),Q('SA','Surface area','2*pi*r*h+4*pi*r^2',2,{h:'SA/(2*pi*r)-2*r'}),Q('L','Overall length','h+2*r',1,{h:'L-2*r'})],g:p=>[F(...arc(0,p.h,p.r,p.r,0,180),...arc(0,0,p.r,p.r,180,360)),L(arc(0,p.h,p.r,p.r*ell,180,360)),L(arc(0,0,p.r,p.r*ell,180,360)),L(arc(0,0,p.r,p.r*ell,0,180),1),Dm([0,p.h],[p.r,p.h],'r'),Dm([p.r,0],[p.r,p.h],'h')]},
+{id:'tent',n:'Cone on a cylinder (tent)',s:'tent made of a cone on a cylinder of the same radius',d3:1,c:[10],p:P('r|common radius|7,H|cylinder height|10,h|cone height|24'),q:[Q('V','Volume of air inside','pi*r^2*H+1/3*pi*r^2*h',3,{H:'V/(pi*r^2)-h/3',h:'3*(V/(pi*r^2)-H)'}),Q('l','Slant height of cone','sqrt(r^2+h^2)',1,{h:'sqrt(l^2-r^2)'}),Q('CSA','Canvas needed (no floor)','2*pi*r*H+pi*r*l',2)],g:p=>[F([0,p.H+p.h],[-p.r,p.H],...arc(0,0,p.r,p.r*ell,180,360),[p.r,p.H]),L(arc(0,p.H,p.r,p.r*ell,180,360)),L(arc(0,0,p.r,p.r*ell,0,180),1),L([[0,p.H],[0,p.H+p.h]],1),Dm([0,0],[p.r,0],'r'),Dm([p.r,0],[p.r,p.H],'H'),Dm([0,p.H+p.h],[0,p.H],'h'),Dm([p.r,p.H],[0,p.H+p.h],'l')]},
+{id:'prism',n:'Triangular prism',d3:1,x:1,c:[10],p:P('b|triangle base|6,h|triangle height|5,l|prism length|14'),q:[Q('V','Volume','1/2*b*h*l',3,{b:'2*V/(h*l)',h:'2*V/(b*l)',l:'2*V/(b*h)'})],g:p=>{const x=p.l*.8,y=p.l*.35;return[F([0,0],[p.b,0],[p.b+x,y],[p.b/2+x,p.h+y],[p.b/2,p.h]),L([[p.b,0],[p.b/2,p.h]]),L([[p.b/2,0],[p.b/2,p.h]],1),Dm([0,0],[p.b,0],'b'),Dm([p.b/2,p.h],[p.b/2,0],'h'),Dm([p.b,0],[p.b+x,y],'l')]}},
+{id:'pyramid',n:'Square pyramid',d3:1,x:1,c:[10],p:P('a|base side|10,h|height|12'),q:[Q('V','Volume','1/3*a^2*h',3,{a:'sqrt(3*V/h)',h:'3*V/a^2'}),Q('l','Slant height','sqrt(h^2+a^2/4)',1,{h:'sqrt(l^2-a^2/4)'}),Q('LSA','Lateral surface area','2*a*l',2),Q('TSA','Total surface area','2*a*l+a^2',2)],g:p=>{const x=p.a*.45,y=p.a*.3,c=[(p.a+x)/2,y/2];return[F([0,0],[p.a,0],[p.a+x,y],[c[0],c[1]+p.h]),L([[p.a,0],[c[0],c[1]+p.h]]),L([[0,0],[x,y],[p.a+x,y]],1),L([[x,y],[c[0],c[1]+p.h]],1),L([c,[c[0],c[1]+p.h]],1),Dm([0,0],[p.a,0],'a'),Dm([c[0],c[1]+p.h],c,'h')]}},
+{id:'frustum',n:'Frustum of a cone',d3:1,x:1,c:[10],p:P('R|bottom radius|10,r|top radius|4,h|height|8'),q:[Q('l','Slant height','sqrt(h^2+(R-r)^2)',1,{h:'sqrt(l^2-(R-r)^2)'}),Q('V','Volume','1/3*pi*h*(R^2+r^2+R*r)',3,{h:'3*V/(pi*(R^2+r^2+R*r))'}),Q('CSA','Curved surface area','pi*(R+r)*l',2),Q('TSA','Total surface area','pi*(R+r)*l+pi*R^2+pi*r^2',2)],g:p=>[F(...arc(0,p.h,p.r,p.r*ell,0,180),...arc(0,0,p.R,p.R*ell,180,360)),L(arc(0,p.h,p.r,p.r*ell,180,360)),L(arc(0,0,p.R,p.R*ell,0,180),1),L([[0,0],[0,p.h]],1),Dm([0,p.h],[p.r,p.h],'r'),Dm([0,0],[p.R,0],'R'),Dm([0,p.h],[0,0],'h'),Dm([p.R,0],[p.r,p.h],'l')]}
+];
+function box(l,b,h,a,c,d){const x=b*.5,y=b*.34;return[F([0,0],[l,0],[l+x,y],[l+x,h+y],[x,h+y],[0,h]),L([[0,h],[l,h],[l,0]]),L([[l,h],[l+x,h+y]]),L([[0,0],[x,y],[l+x,y]],1),L([[x,y],[x,h+y]],1),Dm([0,0],[l,0],a),...(c?[Dm([l,0],[l+x,y],c),Dm([l+x,y],[l+x,h+y],d)]:[])]}
+const SB=Object.fromEntries(SH.map(s=>[s.id,s])),U=['','cm','cm²','cm³'];
+const unit=(s,k)=>k==='theta'?'°':'cm';
+function calc(s,p){const e={...p};for(const q of s.q)e[q.k]=ev(q.e,e);return e}
+const lab=k=>{const[a,b]=k.split('_');return(TX[a]||a)+(b?`<tspan dy="4" font-size="11">${b}</tspan><tspan dy="-4">&#8203;</tspan>`:'')};
+function figure(s,e,hi,hide){ // e has every value
+ const mx=Math.max(...s.p.filter(x=>x.k!=='theta').map(x=>e[x.k])),g={...e};if(!s.raw)for(const x of s.p)g[x.k]=Math.max(e[x.k],mx/6);
+ const el=s.g(g),pts=el.flatMap(x=>x.F||x.S||x.H||x.D),X=pts.map(p=>p[0]),Y=pts.map(p=>p[1]),x0=Math.min(...X),x1=Math.max(...X),y0=Math.min(...Y),y1=Math.max(...Y);
+ const W=420,H=300,m=48,k=Math.min((W-2*m)/((x1-x0)||1),(H-2*m)/((y1-y0)||1)),ox=(W-k*(x1-x0))/2,oy=(H-k*(y1-y0))/2,t=p=>[ox+(p[0]-x0)*k,H-oy-(p[1]-y0)*k],pa=(p,z)=>'M'+p.map(q=>t(q).map(v=>v.toFixed(1)).join(' ')).join('L')+(z?'Z':'');
+ let a='',b='';for(const x of el){if(x.F)a+=`<path d="${pa(x.F,1)}" fill="var(--tint)" stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round"/>`;if(x.H)a+=`<path d="${pa(x.H,1)}" fill="var(--bg)" stroke="var(--ink)" stroke-width="2.5"/>`;if(x.S)a+=`<path d="${pa(x.S)}" fill="none" stroke="var(--ink)" stroke-width="${x.d?1.5:2.5}" ${x.d?'stroke-dasharray="5 5" opacity=".65"':''}/>`;
+  if(x.D){const[p,q]=x.D.map(t),L=Math.hypot(q[0]-p[0],q[1]-p[1])||1,nx=-(q[1]-p[1])/L,ny=(q[0]-p[0])/L,ho=Math.abs(nx)>.6,z=hi===x.k;
+   b+=`<path d="M${p}L${q}" stroke="var(--blue)" stroke-width="${z?5:3}" stroke-linecap="round"/><text x="${p[0]+(q[0]-p[0])*x.at+nx*(ho?9:16)}" y="${p[1]+(q[1]-p[1])*x.at+ny*17+5}" text-anchor="${ho?(nx>0?'start':'end'):'middle'}">${lab(x.k)} = ${hide===x.k?'?':fmt(e[x.k])}</text>`}}
+ return`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${s.n}, labelled">${a}${b}</svg>`}
+/* ---------- formula sheet ---------- */
+const N='Numbers and money',AL='Algebra',CO='Coordinate geometry',GE='Geometry',TR='Trigonometry',ST='Statistics and probability',ME='Mensuration';
+const FL=[ // class, topic, name, formula, try-it values, note
+[5,N,'Average','A="sum of values"/"number of values"'],
+[5,N,'HCF and LCM of two numbers','"HCF"*"LCM"="first number"*"second number"'],
+[6,N,'Percentage','p="part"/"whole"*100'],
+[7,N,'Speed, distance and time','v=d/t',{d:150,t:3},'km/h to m/s: multiply by 5/18. m/s to km/h: multiply by 18/5.'],
+[7,N,'Simple interest','I=P*r*t/100',{P:5000,r:8,t:3},'P principal, r rate % per year, t years.'],
+[7,N,'Profit per cent','p=(S-C)/C*100',{S:575,C:500},'Always on cost price. S selling price, C cost price.'],
+[8,N,'Discount','S=M*(1-d/100)',{M:800,d:15},'Always on marked price M.'],
+[[9,10],N,'Compound interest: amount','A=P*(1+r/100)^n',{P:10000,r:10,n:2},'Compound interest = A − P. Half-yearly: use r/2 and 2n.'],
+[9,N,'Depreciation','V=P*(1-r/100)^n',{P:80000,r:10,n:2}],
+[10,N,'GST','G=r/100*P',{P:5000,r:18},'Within a state CGST = SGST = half of GST. Between states IGST = full GST.'],
+[10,N,'Recurring deposit: interest','I=P*n*(n+1)/(2*12)*(r/100)',{P:500,n:24,r:6},'P monthly deposit, n months, r rate % per year.'],
+[10,N,'Recurring deposit: maturity value','M=P*n+P*n*(n+1)/(2*12)*(r/100)',{P:500,n:24,r:6}],
+[10,N,'Dividend','D=n*r/100*F',{n:200,r:12,F:100},'Dividend is always on face value F, never on market value.'],
+[10,N,'Number of shares','n=I/V',{I:22000,V:110},'I money invested, V market value of one share.'],
+[10,N,'Return per cent on shares','R=r*F/V',{r:12,F:100,V:120},'Dividend % × face value = return % × market value.'],
+[6,AL,'Linear equation','a*x+b=0=>x=-b/a'],
+[8,AL,'Square of a sum','(a+b)^2=a^2+2*a*b+b^2'],[8,AL,'Square of a difference','(a-b)^2=a^2-2*a*b+b^2'],[8,AL,'Difference of squares','a^2-b^2=(a+b)*(a-b)'],
+[8,AL,'Product of two brackets','(x+a)*(x+b)=x^2+(a+b)*x+a*b'],
+[9,AL,'Square of three terms','(a+b+c)^2=a^2+b^2+c^2+2*(a*b+b*c+c*a)'],
+[9,AL,'Cube of a sum','(a+b)^3=a^3+b^3+3*a*b*(a+b)'],[9,AL,'Cube of a difference','(a-b)^3=a^3-b^3-3*a*b*(a-b)'],
+[9,AL,'Sum of cubes','a^3+b^3=(a+b)*(a^2-a*b+b^2)'],[9,AL,'Difference of cubes','a^3-b^3=(a-b)*(a^2+a*b+b^2)'],
+[[8,9],AL,'Laws of indices','a^m*a^n=a^(m+n),a^m/a^n=a^(m-n),(a^m)^n=a^(m*n)',0,'Also a⁰ = 1 and a⁻ⁿ = 1/aⁿ.'],
+[9,AL,'Laws of logarithms','log(m*n)=log(m)+log(n),log(m/n)=log(m)-log(n)',0,'Also log mⁿ = n log m.'],
+[9,AL,'Simultaneous equations: x','x=(c_1*b_2-c_2*b_1)/(a_1*b_2-a_2*b_1)',{a_1:2,b_1:3,c_1:13,a_2:5,b_2:-2,c_2:4},'For a₁x + b₁y = c₁ and a₂x + b₂y = c₂.'],
+[9,AL,'Simultaneous equations: y','y=(a_1*c_2-a_2*c_1)/(a_1*b_2-a_2*b_1)',{a_1:2,b_1:3,c_1:13,a_2:5,b_2:-2,c_2:4}],
+[10,AL,'Quadratic formula','x=(-b+-sqrt(b^2-4*a*c))/(2*a)',0,'For ax² + bx + c = 0. Solve one with full working in Equations.'],
+[10,AL,'Discriminant','Delta=b^2-4*a*c',{a:2,b:-7,c:3},'Δ > 0: real and unequal. Δ = 0: real and equal. Δ < 0: no real roots.'],
+[10,AL,'Sum and product of roots','alpha+beta=-b/a,alpha*beta=c/a'],
+[10,AL,'Linear inequation: sign rule','-a*x<b=>x>-b/a',0,'For a > 0. Reverse the sign when you multiply or divide by a negative number.'],
+[10,AL,'Remainder theorem','f(x)/(x-a)=>"remainder"=f(a)',0,'If f(a) = 0 then x − a is a factor.'],
+[10,AL,'Arithmetic progression: nth term','t_n=a+(n-1)*d',{a:5,n:20,d:3}],
+[10,AL,'Arithmetic progression: sum','S_n=n/2*(2*a+(n-1)*d)',{a:5,n:20,d:3},'Or n/2 × (first term + last term).'],
+[10,AL,'Geometric progression: nth term','t_n=a*r^(n-1)',{a:3,r:2,n:8}],
+[10,AL,'Geometric progression: sum','S_n=a*(r^n-1)/(r-1)',{a:3,r:2,n:8},'For r ≠ 1.'],
+[10,AL,'Mean proportion','b^2=a*c=>b=sqrt(a*c)',0,'When a : b = b : c.'],
+[10,AL,'Componendo and dividendo','a/b=c/d=>(a+b)/(a-b)=(c+d)/(c-d)'],
+[10,AL,'Matrix product','"row"*"column"=a*p+b*q',0,'Row (a b) by column (p q). An m×n matrix times an n×p matrix gives an m×p matrix. AB ≠ BA in general.'],
+[9,CO,'Distance between two points','d=sqrt((x_2-x_1)^2+(y_2-y_1)^2)',{x_1:1,y_1:2,x_2:4,y_2:6}],
+[10,CO,'Midpoint','x=(x_1+x_2)/2,y=(y_1+y_2)/2'],
+[10,CO,'Section formula: x','x=(m*x_2+n*x_1)/(m+n)',{m:2,n:3,x_1:1,x_2:11},'Divides the join in m : n from the first point. Same pattern for y.'],
+[10,CO,'Centroid of a triangle','x=(x_1+x_2+x_3)/3,y=(y_1+y_2+y_3)/3'],
+[10,CO,'Slope through two points','m=(y_2-y_1)/(x_2-x_1)',{x_1:1,y_1:2,x_2:4,y_2:8},'Also m = tan θ.'],
+[10,CO,'Line: slope and intercept','y=m*x+c'],[10,CO,'Line: point and slope','y-y_1=m*(x-x_1)'],
+[10,CO,'Parallel lines','m_1=m_2'],[10,CO,'Perpendicular lines','m_1*m_2=-1'],
+[10,CO,'Reflection','"x-axis: "(x,-y),"y-axis: "(-x,y),"origin: "(-x,-y)'],
+[7,GE,'Angles of a triangle','"A"+"B"+"C"="180°"',0,'An exterior angle equals the sum of the two interior opposite angles.'],
+[8,GE,'Interior angles of a polygon','S=(n-2)*180',{n:6}],[8,GE,'Each exterior angle, regular polygon','E=360/n',{n:8}],
+[[7,9],GE,'Pythagoras theorem','"hypotenuse"^2="base"^2+"perpendicular"^2'],
+[9,GE,'Mid-point theorem','"mid-segment"=1/2*"third side"',0,'It is also parallel to the third side.'],
+[10,GE,'Areas of similar triangles','A_1/A_2=(a_1/a_2)^2',0,'Areas go as the square of the sides.'],
+[10,GE,'Maps and models, scale factor k','"length"*k,"area"*k^2,"volume"*k^3'],
+[10,GE,'Angle at the centre','"angle at centre"=2*"angle at circumference"',0,'On the same arc. Reason to write: angle at the centre is twice the angle at the remaining circumference.'],
+[10,GE,'Angle in a semicircle','"angle in a semicircle"="90°"'],
+[10,GE,'Cyclic quadrilateral','"A"+"C"="180°"',0,'Exterior angle = interior opposite angle.'],
+[10,GE,'Alternate segment theorem','"tangent–chord angle"="angle in alternate segment"'],
+[10,GE,'Intersecting chords','"PA"*"PB"="PC"*"PD"',0,'Works inside the circle and outside it.'],
+[10,GE,'Tangent and secant','"PT"^2="PA"*"PB"',0,'Tangents from an outside point are equal.'],
+[9,TR,'Ratios','sin(theta)="opp"/"hyp",cos(theta)="adj"/"hyp",tan(theta)="opp"/"adj"'],
+[9,TR,'Reciprocals','cosec(theta)=1/sin(theta),sec(theta)=1/cos(theta),cot(theta)=1/tan(theta)'],
+[9,TR,'Complementary angles','sin("(90° − θ)")=cos(theta),tan("(90° − θ)")=cot(theta)'],
+[10,TR,'Identity 1','sin(theta)^2+cos(theta)^2=1'],[10,TR,'Identity 2','1+tan(theta)^2=sec(theta)^2'],[10,TR,'Identity 3','1+cot(theta)^2=cosec(theta)^2'],
+[10,TR,'Tangent as a quotient','tan(theta)=sin(theta)/cos(theta)'],
+[10,TR,'Height from angle of elevation','h=d*tan(theta)',{d:50,theta:60},'d is the distance along the ground.'],
+[7,ST,'Mean of raw data','bar(x)=sum(x)/n'],
+[[9,10],ST,'Median position, raw data in order','"odd n: "(n+1)/2"th","even n: mean of "n/2"th and next"'],
+[10,ST,'Mean, direct method','bar(x)=sum(f*x)/sum(f)'],
+[10,ST,'Mean, short-cut method','bar(x)=A+sum(f*d)/sum(f)',0,'d = x − A, where A is the assumed mean.'],
+[10,ST,'Mean, step deviation','bar(x)=A+sum(f*u)/sum(f)*i',0,'u = (x − A)/i, where i is the class width.'],
+[10,ST,'Quartiles from an ogive','Q_1=n/4"th",Q_3=3*n/4"th"',0,'Median: n/2 th. Inter-quartile range = Q₃ − Q₁.'],
+[10,ST,'Mode','"mode"="most frequent value"',0,'Grouped data: read it from the histogram.'],
+[[8,10],ST,'Probability','P(E)="favourable outcomes"/"all possible outcomes"',0,'Always from 0 to 1. P(not E) = 1 − P(E). List every outcome first.']
+].map(([c,t,n,e,v,o],i)=>({id:'f'+i,c:[].concat(c),t,n,e,v,o}));
+const SF=SH.flatMap(s=>s.q.map(q=>({id:s.id+'-'+q.k,c:s.c,x:s.x,t:ME,g:s.n,n:q.n,e:q.k+'='+q.e,s})));
+const ALLF=[...SF,...FL];
+/* ---------- state ---------- */
+let G={tab:'shapes',cls:0,shape:'cone',mode:1,vals:{},find:{},pi:'22/7',eq:'quad',eqv:{},hist:{},quiz:null};
+try{Object.assign(G,JSON.parse(localStorage.getItem('formula-bench')||'{}'))}catch(e){}
+if(!SB[G.shape])G.shape='cone';piMode=G.pi;
+const save=()=>{try{localStorage.setItem('formula-bench',JSON.stringify(G))}catch(e){}};
+if(G.cls>2)G.cls=G.cls<9?1:2;
+const LV=['All','Basics','Board level'],at=(x,l)=>x.c.some(k=>l===1?k<9:k>8);
+const inC=x=>G.cls?!x.x&&at(x,G.cls):true;
+const TABS={shapes:'Shapes',equations:'Equations',formulas:'Formulas',today:'Today',tester:'Test'};
+const num=v=>v===''?NaN:+v;
+/* ---------- shapes view ---------- */
+const vals=s=>G.vals[s.id]||(G.vals[s.id]=Object.fromEntries(s.p.map(x=>[x.k,x.v])));
+function shapeList(){const l=SH.filter(inC);if(!l.some(s=>s.id===G.shape)&&l.length)G.shape=l.some(s=>s.id==='cone')?'cone':l[0].id;const o=s=>`<option value="${s.id}">${s.n}${s.x?' (extra)':''}</option>`,a=l.filter(s=>!s.d3),b=l.filter(s=>s.d3);
+ $('shape').innerHTML=(l.length?'':SH.filter(s=>s.id===G.shape).map(o).join(''))+(a.length?`<optgroup label="Flat shapes">${a.map(o).join('')}</optgroup>`:'')+(b.length?`<optgroup label="Solids">${b.map(o).join('')}</optgroup>`:'');$('shape').value=G.shape}
+const nm=(x)=>`${x.n[0].toUpperCase()+x.n.slice(1)}, ${M(x.k)}`;
+function drawShape(){const s=SB[G.shape],v=vals(s);$('sname').textContent=s.n;$('m1').setAttribute('aria-pressed',G.mode===1);const can=s.p.filter(x=>s.q.some(q=>q.inv[x.k]));$('m2').setAttribute('aria-pressed',G.mode===2);
+ if(G.mode===1){$('spanel').innerHTML=`<div class="inputs">${s.p.map(x=>`<label>${nm(x)} (${unit(s,x.k)})<input id="v-${x.k}" type="number" inputmode="decimal" min="0" step="any" value="${v[x.k]}"><input id="r-${x.k}" type="range" min="1" max="${x.k==='theta'?359:50}" step="${x.k==='theta'?1:.5}" value="${v[x.k]}" aria-label="${x.n} slider"></label>`).join('')}</div><p class="sm" id="msg"></p>`;
+  for(const x of s.p){const a=$('v-'+x.k),b=$('r-'+x.k);a.oninput=()=>{b.value=a.value;v[x.k]=num(a.value);showShape();save()};b.oninput=()=>{a.value=b.value;v[x.k]=+b.value;showShape();save()}}}
+ else{const f=G.find[s.id]||(G.find[s.id]={});if(!f.u||!can.some(x=>x.k===f.u))f.u=can[0].k;const qs=s.q.filter(q=>q.inv[f.u]);if(!qs.some(q=>q.k===f.g)){f.g=qs[0].k;f.val=null}
+  if(f.val==null||!isFinite(f.val)){let e=calc(s,v);if(!isFinite(e[f.g])){for(const x of s.p)v[x.k]=x.v;e=calc(s,v)}f.val=rd(e[f.g])}
+  $('spanel').innerHTML=`<div class="inputs"><label>Find<select id="fu">${can.map(x=>`<option value="${x.k}">${x.n}</option>`).join('')}</select></label><label>When I know the<select id="fg">${qs.map(q=>`<option value="${q.k}">${q.n}</option>`).join('')}</select></label></div><div class="inputs"><label>${nm(qs.find(q=>q.k===f.g))} (${U[qs.find(q=>q.k===f.g).d]})<input id="fval" type="number" inputmode="decimal" min="0" step="any" value="${f.val}"></label>${s.p.filter(x=>x.k!==f.u).map(x=>`<label>${nm(x)} (${unit(s,x.k)})<input id="v-${x.k}" type="number" inputmode="decimal" min="0" step="any" value="${v[x.k]}"></label>`).join('')}</div><div class="find" id="fo" aria-live="polite"></div>`;
+  $('fu').value=f.u;$('fg').value=f.g;$('fu').onchange=e=>{f.u=e.target.value;f.val=null;drawShape();save()};$('fg').onchange=e=>{f.g=e.target.value;f.val=null;drawShape();save()};$('fval').oninput=e=>{f.val=num(e.target.value);showShape();save()};
+  for(const x of s.p)if(x.k!==f.u)$('v-'+x.k).oninput=e=>{v[x.k]=num(e.target.value);showShape();save()}}
+ showShape()}
+function showShape(){const s=SB[G.shape],v=vals(s),p={...v};let hi='',msg='';const others=k=>s.p.every(x=>x.k===k||p[x.k]>0);
+ if(G.mode===2){const f=G.find[s.id],q=s.q.find(q=>q.k===f.g),e=q.inv[f.u],env={...p,[f.g]:f.val};hi=f.u;let x=others(f.u)&&f.val>0?ev(e,env):NaN;const un=unit(s,f.u);p[f.u]=x;const bad=!(x>1e-9)||!isFinite(x)||(s.bad&&s.bad(p));
+  if(!bad)v[f.u]=rd(x);const sub={...env};delete sub[f.u];
+  $('fo').innerHTML=bad?(others(f.u)&&f.val>0?`No ${s.n.toLowerCase()} fits these values. ${s.bad&&isFinite(x)&&x>0?s.bad(p):'Check the numbers.'}`:'Enter a number above 0 in every box.'):`<div class="scroll">Start with ${M(q.k+'='+q.e)}</div><div class="scroll">Rearrange: ${M(f.u+'='+e)}</div><div class="scroll">Put in values: ${M(f.u+'='+e,sub)}</div><div class="ans big">${M(f.u)} = ${fmt(x)} ${un}</div>`;if(bad){$('res').innerHTML='';return}}
+ else{msg=others()?s.bad?s.bad(p):'':'Enter a number above 0 in every box.';$('msg').textContent=msg;if(msg){$('res').innerHTML='';return}}
+ const e=calc(s,p);$('fig').innerHTML=figure(s,e,hi);
+ $('res').innerHTML=s.q.map(q=>`<div><b class="v">${fmt(e[q.k])} ${U[q.d]}</b><b>${q.n}</b><div class="m">${M(q.k+'='+q.e)}</div><div class="m sm"><math>${mo('=')}${mm(parse(q.e),e)}</math></div></div>`).join('')}
+/* ---------- equations ---------- */
+const poly=(c,v='x')=>{const n=c.length-1;let s='';c.forEach((k,i)=>{if(!k)return;const d=typeof v==='string'?(n-i?v+(n-i>1?'^'+(n-i):''):''):v[i],a=Math.abs(k),t=d?(a===1?d:a+'*'+d):''+a;s+=(k<0?'-':s?'+':'')+t});return s||'0'};
+const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b)[a,b]=[b,a%b];return a};
+function fr(x){for(let q=1;q<=2000;q++){const p=x*q;if(Math.abs(p-Math.round(p))<1e-7*Math.max(1,q)){const P=Math.round(p);return q===1?''+P:(P<0?'-':'')+Math.abs(P)+'/'+q}}return''+rd(x)}
+const ex=x=>{const f=fr(x);return M(f)+(f.includes('/')?` (${fmt(x)})`:'')};
+function graph(fs,pts,xr,yr){const W=420,H=320,X=x=>(x-xr[0])/(xr[1]-xr[0])*W,Y=y=>H-(y-yr[0])/(yr[1]-yr[0])*H,st=r=>{const s=(r[1]-r[0])/8,p=10**Math.floor(Math.log10(s));return[1,2,5,10].map(k=>k*p).find(k=>k>=s)};let g='';const sx=st(xr),sy=st(yr);
+ const tk=(v)=>`font-size="12" style="font-size:12px;fill:var(--soft);font-weight:400"`;
+ const ax=Math.min(H-4,Math.max(12,Y(0))),ay=Math.min(W-26,Math.max(4,X(0)));
+ for(let x=Math.ceil(xr[0]/sx)*sx;x<=xr[1];x+=sx)if(Math.abs(x)>1e-9&&X(x)>12&&X(x)<W-12)g+=`<path d="M${X(x)} 0V${H}" stroke="var(--line)"/><text x="${X(x)}" y="${Math.min(H-4,ax+15)}" text-anchor="middle" ${tk()}>${fmt(x)}</text>`;
+ for(let y=Math.ceil(yr[0]/sy)*sy;y<=yr[1];y+=sy)if(Math.abs(y)>1e-9&&Y(y)>12&&Y(y)<H-12)g+=`<path d="M0 ${Y(y)}H${W}" stroke="var(--line)"/><text x="${ay+5}" y="${Y(y)+4}" ${tk()}>${fmt(y)}</text>`;
+ g+=`<path d="M0 ${Y(0)}H${W}M${X(0)} 0V${H}" stroke="var(--ink)" stroke-width="1.5"/>`;
+ fs.forEach((f,j)=>{let d='';if(typeof f==='number')d=`M${X(f)} 0V${H}`;else for(let i=0;i<=140;i++){const x=xr[0]+(xr[1]-xr[0])*i/140;d+=(i?'L':'M')+X(x).toFixed(1)+' '+Math.max(-4000,Math.min(4000,Y(f(x)))).toFixed(1)}g+=`<path d="${d}" fill="none" stroke="${j?'var(--blue)':'var(--curve)'}" stroke-width="3"/>`});
+ pts.forEach(([x,y,t])=>{const r=X(x)>W-110;g+=`<circle cx="${X(x)}" cy="${Y(y)}" r="6" fill="var(--blue)" stroke="var(--bg)" stroke-width="2"/><text x="${X(x)+(r?-10:10)}" y="${Math.max(16,Y(y)-10)}" text-anchor="${r?'end':'start'}">${t||`(${fmt(x)}, ${fmt(y)})`}</text>`});
+ return`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Graph">${g}</svg>`}
+const span=(v,m=2)=>{let a=Math.min(0,...v),b=Math.max(0,...v),p=Math.max(m,(b-a)*.25);return[a-p,b+p]};
+const OP={'<':'<','<=':'≤'};
+const EQ={
+lin:{n:'Linear',c:[6,7,8],d:'One unknown: collect x on one side and numbers on the other.',f:{a:5,b:-7,c:2,d:8},sh:v=>poly([v.a,v.b])+'='+poly([v.c,v.d]),
+ go(v){const m=v.a-v.c,k=v.d-v.b,w=['Start: '+M(this.sh(v)),`Move the x terms left and the numbers right: ${M(`${poly([v.a,0])}${v.c?(v.c<0?'+':'-')+poly([Math.abs(v.c),0]):''}=${v.d}${v.b?(v.b<0?'+':'-')+Math.abs(v.b):''}`)}`,`Simplify: ${M(poly([m,0])+'='+rd(k))}`];
+  if(!m)return{w,o:k?'No solution: the x terms cancel and leave a false statement.':'True for every x: both sides are identical.'};const x=k/m;w.push(`Divide by ${fmt(m)}: ${M('x='+fr(x))}`,`Check: both sides equal ${fmt(v.a*x+v.b)}.`);return{w,o:`<span class="ans">x = ${ex(x)}</span>`,g:graph([t=>v.a*t+v.b,t=>v.c*t+v.d],[[x,v.a*x+v.b]],span([x]),span([v.a*x+v.b,v.b,v.d]))}}},
+sim:{n:'Simultaneous',c:[9],d:'Two unknowns, solved by elimination. The lines cross at the answer.',f:{a_1:2,b_1:3,c_1:13,a_2:5,b_2:-2,c_2:4},sh:v=>`${poly([v.a_1,v.b_1],['x','y'])}=${v.c_1},${poly([v.a_2,v.b_2],['x','y'])}=${v.c_2}`,
+ go(v){const D=v.a_1*v.b_2-v.a_2*v.b_1,w=[`Equations: ${M(this.sh(v))}`];if((!v.a_1&&!v.b_1)||(!v.a_2&&!v.b_2))return{w,o:'Each equation needs an x or a y term.'};
+  const y1=v.b_1?x=>(v.c_1-v.a_1*x)/v.b_1:v.c_1/v.a_1,y2=v.b_2?x=>(v.c_2-v.a_2*x)/v.b_2:v.c_2/v.a_2;
+  if(!D){const same=!(v.a_1*v.c_2-v.a_2*v.c_1)&&!(v.b_1*v.c_2-v.b_2*v.c_1);w.push(`${M('a_1*b_2-a_2*b_1=0')}, so the lines have the same slope.`);return{w,o:same?'Infinitely many solutions: it is the same line twice.':'No solution: the lines are parallel.',g:graph([y1,y2],[],[-8,8],[-8,8])}}
+  const x=(v.c_1*v.b_2-v.c_2*v.b_1)/D,y=(v.a_1*v.c_2-v.a_2*v.c_1)/D;
+  if(v.b_1&&v.b_2){const l=v.b_2,k=v.b_1;w.push(`Multiply the first by ${fmt(l)} and the second by ${fmt(k)}: ${M(`${poly([v.a_1*l,k*l],['x','y'])}=${v.c_1*l},${poly([v.a_2*k,k*l],['x','y'])}=${v.c_2*k}`)}`,`Subtract to remove y: ${M(poly([D,0])+'='+rd(v.c_1*l-v.c_2*k))}`)}else w.push('One equation has a single unknown, so solve that one first.');
+  const use=v.b_1?1:2,a=v['a_'+use],b=v['b_'+use],c=v['c_'+use];w.push(`So ${M('x='+fr(x))}`,`Put x into equation ${use}: ${M(`${b}*y=${c}-(${fr(a*x)})`)}, so ${M('y='+fr(y))}`,`Check in the other equation: ${fmt(v['a_'+(3-use)]*x+v['b_'+(3-use)]*y)} = ${fmt(v['c_'+(3-use)])}.`);
+  return{w,o:`<span class="ans">x = ${ex(x)}, y = ${ex(y)}</span>`,g:graph([y1,y2],[[x,y]],span([x],4),span([y],4))}}},
+quad:{n:'Quadratic',c:[10],d:'Finds the nature of the roots, factorises if it can, then uses the formula.',f:{a:2,b:-7,c:3},sh:v=>poly([v.a,v.b,v.c])+'=0',
+ go(v){const{a,b,c}=v;if(!a)return{w:['With a = 0 this is a linear equation.'],o:'a cannot be 0 in a quadratic.'};const D=b*b-4*a*c,s=Math.sqrt(D),w=[`Compare with ${M('a*x^2+b*x+c=0')}: a = ${fmt(a)}, b = ${fmt(b)}, c = ${fmt(c)}`,`Discriminant: ${M('Delta=b^2-4*a*c')} = ${M('b^2-4*a*c',v)} = ${fmt(D)}`];
+  const f=x=>a*x*x+b*x+c,vx=-b/2/a,R=s===Math.floor(s);
+  if(D<0){w.push('Δ is negative, so there is no real square root.');return{w,o:'No real roots (Δ &lt; 0).',g:graph([f],[[vx,f(vx),'turning point']],span([vx-3,vx+3]),span([f(vx),f(vx+3)]))}}
+  w.push(D?'Δ > 0: roots are real and unequal'+(R?', and rational because Δ is a perfect square.':'.'):'Δ = 0: roots are real and equal.');const x1=(-b+s)/2/a,x2=(-b-s)/2/a;
+  if(R&&[a,b,c].every(Number.isInteger)){const p=(-b+s)/2,q=(-b-s)/2;w.push(`Split the middle term: two numbers with product ac = ${fmt(a*c)} and sum b = ${fmt(b)} are ${fmt(-p)} and ${fmt(-q)}.`);
+   const fac=x=>{let[m,n]=fr(x).split('/').map(Number);n=n||1;return[n,-m]},A=fac(x1),B=fac(x2),k=a/(A[0]*B[0]),br=F=>F[1]?`(${poly(F)})`:poly(F);w.push(`Factorise: ${M((k===1?'':k===-1?'-1*':fr(k)+'*')+(A[1]===0&&B[1]!==0?br(A)+'*'+br(B):br(B)+(B[1]===0&&A[1]===0?'*':'*')+br(A))+'=0')}`)}
+  w.push(`Formula: ${M('x=(-b+-sqrt(b^2-4*a*c))/(2*a)')} = ${M(`(${-b}+-sqrt(${rd(D)}))/(${2*a})`)}`,`Check: sum of roots ${M('-b/a')} = ${fmt(-b/a)}, product ${M('c/a')} = ${fmt(c/a)}`);
+  const sh=x=>R?ex(x):fmt(x);return{w,o:`<span class="ans">x = ${D?sh(x1)+' or '+sh(x2):sh(x1)+' (twice)'}</span>${R?'':'<br><span class="sm">Rounded to 2 decimal places</span>'}`,g:graph([f],D?[[x1,0,fmt(x1)],[x2,0,fmt(x2)]]:[[x1,0,fmt(x1)]],span([x1,x2]),span([f(vx),f(Math.max(x1,x2)+Math.max(1,(Math.abs(x1-x2))*.3))]))}}},
+ineq:{n:'Inequation',c:[10],d:'Solve a double inequation and show it on the number line.',f:{p:-3,a:2,b:1,q:7},sel:{o1:[['<','<'],['<=','≤']],o2:[['<=','≤'],['<','<']],set:[['Z','x is an integer (Z)'],['N','x is a natural number (N)'],['W','x is a whole number (W)'],['R','x is a real number (R)']]},sh:v=>`${v.p}${v.o1}${poly([v.a,v.b])}${v.o2}${v.q}`,
+ go(v){const{p,a,b,q,o1,o2,set}=v,w=['Start: '+M(this.sh(v))];if(!a)return{w,o:'a cannot be 0.'};if(b)w.push(`${b>0?'Subtract':'Add'} ${fmt(Math.abs(b))} on every side: ${M(`${rd(p-b)}${o1}${poly([a,0])}${o2}${rd(q-b)}`)}`);
+  let lo=(p-b)/a,hi=(q-b)/a,l=o1,h=o2;if(a!==1)w.push(a<0?`Divide by ${fmt(a)} and reverse the signs, since it is negative.`:`Divide by ${fmt(a)}.`);if(a<0)[lo,hi,l,h]=[hi,lo,o2,o1];w.push(`So ${M(`${fr(lo)}${l}x${h}${fr(hi)}`)}`);
+  const inn=x=>(l==='<'?x>lo+1e-9:x>=lo-1e-9)&&(h==='<'?x<hi-1e-9:x<=hi+1e-9);if(lo>hi||(lo===hi&&!inn(lo)))return{w,o:'No value of x satisfies this. The solution set is empty.'};
+  let xs=[];if(set!=='R'){for(let i=Math.max(set==='N'?1:set==='W'?0:-1e9,Math.floor(lo));i<=hi+1&&xs.length<400;i++)if(inn(i))xs.push(i);w.push(`Keep only ${{N:'natural numbers 1, 2, 3, …',W:'whole numbers 0, 1, 2, …',Z:'integers'}[set]}.`)}else w.push('Real numbers: draw a thick line. A filled circle includes the end point, a hollow one leaves it out.');
+  const s=a=>a.length>14?a.slice(0,6).join(', ')+', …, '+a.slice(-2).join(', '):a.join(', ');const t=set==='R'?`{x : ${M(`${fr(lo)}${l}x${h}${fr(hi)}`)}, x ∈ R}`:xs.length?`{${s(xs.map(fmt))}}`:'∅, no such number';
+  const A=Math.floor(Math.min(lo,0))-1,B=Math.ceil(Math.max(hi,0))+1,X=x=>20+(x-A)/(B-A)*380,step=Math.max(1,Math.ceil((B-A)/14));let g=`<path d="M8 60H412" stroke="var(--ink)" stroke-width="2"/>`;for(let i=A;i<=B;i+=step)g+=`<path d="M${X(i)} 54V66" stroke="var(--ink)"/><text x="${X(i)}" y="88" text-anchor="middle" style="fill:var(--ink);font-weight:400;font-size:13px">${fmt(i)}</text>`;
+  if(set==='R')g+=`<path d="M${X(lo)} 60H${X(hi)}" stroke="var(--blue)" stroke-width="6"/>`+[[lo,l],[hi,h]].map(([x,o])=>`<circle cx="${X(x)}" cy="60" r="8" stroke="var(--blue)" stroke-width="3" fill="${o==='<'?'var(--bg)':'var(--blue)'}"/>`).join('');else g+=xs.map(x=>`<circle cx="${X(x)}" cy="60" r="${B-A>40?3:7}" fill="var(--blue)"/>`).join('');
+  return{w,o:`<span class="ans">Solution set: ${t}</span>`,g:`<svg viewBox="0 0 420 110" role="img" aria-label="Number line">${g}</svg>`}}},
+poly:{n:'Factor theorem',c:[10],d:'Divide a cubic by (x − k), find the remainder, and finish the factors.',f:{a:1,b:-6,c:11,d:-6,k:1},sh:v=>'f(x)='+poly([v.a,v.b,v.c,v.d]),
+ go(v){const{a,b,c,d,k}=v,r=a*k**3+b*k*k+c*k+d,q=[a,b+a*k,c+k*(b+a*k)].map(rd),dv=k?`x${k<0?'+':'-'}${Math.abs(k)}`:'x';const w=[`Dividing by ${M(dv)}, so put x = ${fmt(k)} into f(x).`,`f(${fmt(k)}) = ${M('a*k^3+b*k^2+c*k+d',v)} = ${fmt(r)}`];if(!a)return{w:['Use a ≠ 0 for a cubic.'],o:'a cannot be 0.'};
+  w.push(`Quotient: ${M(poly(q))}`);if(Math.abs(r)>1e-9){w.push(`The remainder is not 0, so ${M(dv)} is not a factor.`);return{w,o:`<span class="ans">Remainder ${fmt(r)}</span>`,g:cg()}}
+  w.push(`Remainder 0, so ${M(dv)} is a factor.`);const D=q[1]**2-4*q[0]*q[2],s=Math.sqrt(D);let o=`(${dv})*(${poly(q)})`;if(D>=0&&s===Math.floor(s)&&q.every(Number.isInteger)){const fc=x=>{let[m,n]=fr(x).split('/').map(Number);return[n||1,-m]},A=fc((-q[1]-s)/2/q[0]),B=fc((-q[1]+s)/2/q[0]),z=q[0]/(A[0]*B[0]);o=(z===1?'':z===-1?'-1*':fr(z)+'*')+`(${dv})*(${poly(A)})*(${poly(B)})`;w.push('Factorise the quotient by splitting the middle term.')}else w.push('The quotient has no rational factors.');
+  return{w,o:`<span class="ans">${M('f(x)='+o)}</span>`,g:cg()};function cg(){const f=x=>a*x**3+b*x*x+c*x+d,xr=span([k,-2*b/3/a-k],1),y=[];for(let i=0;i<=20;i++)y.push(f(xr[0]+(xr[1]-xr[0])*(.25+.5*i/20)));return graph([f],[[k,r]],xr,span(y))}}},
+line:{n:'Line and points',c:[10],d:'Distance, slope, equation and section point for the join of two points.',f:{x_1:1,y_1:2,x_2:5,y_2:10,m:1,n:3},sh:v=>`"A"(${v.x_1},${v.y_1}),"B"(${v.x_2},${v.y_2})`,
+ go(v){const{x_1:a,y_1:b,x_2:c,y_2:d,m,n}=v,w=[],s=(d-b)/(c-a);if(a===c&&b===d)return{w,o:'Choose two different points.'};w.push(`Distance: ${M('sqrt((x_2-x_1)^2+(y_2-y_1)^2)',v)} = ${fmt(Math.hypot(c-a,d-b))}`,`Midpoint: (${fmt((a+c)/2)}, ${fmt((b+d)/2)})`);
+  let o;if(a===c){w.push('x is the same at both points, so the line is vertical and has no slope.');o=`x = ${fmt(a)}`}else{const k=b-s*a;w.push(`Slope: ${M('m=(y_2-y_1)/(x_2-x_1)')} = ${M('(y_2-y_1)/(x_2-x_1)',v)} = ${ex(s)}`,`Equation from ${M('y-y_1=m*(x-x_1)')}`);const sl=fr(s),ic=fr(k);o='y = '+M((s===0?'':s===1?'x':s===-1?'-x':sl+'*x')+(k===0&&s!==0?'':(k<0?'':s===0?'':'+')+ic));w.push(`Parallel lines have slope ${M(sl)}. Perpendicular lines have ${s?'slope '+M(fr(-1/s)):'no slope (vertical)'}.`)}
+  const pts=[[a,b,'A'],[c,d,'B']];if(m>0&&n>0){const X=(m*c+n*a)/(m+n),Y=(m*d+n*b)/(m+n);w.push(`Point dividing AB in ${fmt(m)} : ${fmt(n)}: ${M('((m*x_2+n*x_1)/(m+n),(m*y_2+n*y_1)/(m+n))')} = (${fmt(X)}, ${fmt(Y)})`);pts.push([X,Y,'P'])}
+  return{w,o:`<span class="ans">${o}</span>`,g:graph([a===c?a:x=>b+s*(x-a)],pts,span([a,c]),span([b,d]))}}}
+};
+function eqTabs(){$('eqt').innerHTML=Object.entries(EQ).map(([k,e])=>`<button data-k="${k}" aria-pressed="${k===G.eq}">${e.n}</button>`).join('')}
+function drawEq(){const E=EQ[G.eq],v=G.eqv[G.eq]||(G.eqv[G.eq]={...E.f,...Object.fromEntries(Object.entries(E.sel||{}).map(([k,o])=>[k,o[0][0]]))});eqTabs();$('eqd').textContent=E.d;
+ $('eqi').innerHTML=Object.keys(E.f).map(k=>`<label>${M(k)}<input id="e-${G.eq}-${k}" type="number" step="any" value="${v[k]??''}"></label>`).join('')+Object.entries(E.sel||{}).map(([k,o])=>`<label ${k==='set'?'style="grid-column:1/-1"':''}>${{o1:'Left sign',o2:'Right sign',set:'Replacement set'}[k]}<select id="e-${G.eq}-${k}">${o.map(([a,b])=>`<option value="${a}">${b}</option>`).join('')}</select></label>`).join('');
+ for(const k in v){const i=$(`e-${G.eq}-${k}`);if(!i)continue;i.value=v[k];i.oninput=()=>{v[k]=E.sel&&k in E.sel?i.value:num(i.value);runEq();save()}}runEq()}
+function runEq(){const E=EQ[G.eq],v=G.eqv[G.eq];if(Object.keys(E.f).some(k=>!isFinite(v[k])||v[k]===null)){$('eqo').textContent='Fill in every number.';return}const r=E.go(v);$('eqs').innerHTML=M(E.sh(v));$('eqo').innerHTML=r.o;$('eqw').innerHTML=r.w.map(x=>`<li>${x}</li>`).join('');$('eqg').innerHTML=r.g||'';$('eqg').hidden=!r.g}
+/* ---------- formula cards ---------- */
+const split=e=>{const n=parse(e);if(n.k==='r'&&!n.o.includes('=>')){return[n.x[0],{k:'r',o:n.o.slice(1),x:n.x.slice(1)}]}return[null,n]};
+function card(f,hide){const[l,r]=hide?split(f.e):[];return`<div class="f" data-f="${f.id}"><div class="t"><b>${f.g&&!f.inG?f.g+': '+f.n[0].toLowerCase()+f.n.slice(1):f.n}</b>${f.v||f.s?`<button data-try aria-label="Try ${f.n}">Try it</button>`:''}</div>${hide?`<button class="cover" data-show>${l&&(l.k!=='v')?`<math>${mm(l)}${mo('=')}</math> `:''}Say it, then tap to check</button>`:''}<div class="m" ${hide?'hidden':''}>${M(f.e)}</div>${f.o?`<div class="sm" ${hide?'hidden':''}>${f.o}</div>`:''}</div>`}
+document.addEventListener('click',ev0=>{const b=ev0.target.closest('[data-show],[data-try]');if(!b)return;const c=b.closest('.f'),f=ALLF.find(x=>x.id===c.dataset.f);
+ if('show'in b.dataset){b.hidden=true;c.querySelectorAll('.m,.sm').forEach(x=>x.hidden=false);return}
+ if(f.s){G.shape=f.s.id;G.mode=1;if(!inC(f.s))setCls(0);go('shapes');return}
+ const o=c.querySelector('.calc');if(o){o.remove();return}const v={...f.v},d=document.createElement('div');d.className='calc';d.innerHTML=`<div class="inputs">${Object.keys(v).map(k=>`<label>${M(k)}<input type="number" step="any" data-v="${k}" value="${v[k]}"></label>`).join('')}</div><div class="scroll" data-o></div>`;c.append(d);
+ const run=()=>{const n=parse(f.e);d.querySelector('[data-o]').innerHTML=Object.values(v).some(x=>!isFinite(x))?'Fill in every number.':`<math>${mm(n.x[0])}${mo('=')}${mm(n.x[1],v)}</math> = <b class="ans">${fmt(ev(n,v))}</b>`};d.oninput=e=>{v[e.target.dataset.v]=num(e.target.value);run()};run()});
+let hideF=false;
+const TRIG=()=>`<div class="grp"><h3>Trigonometry values to know</h3><table style="margin-top:12px"><tr><th>θ</th>${[0,30,45,60,90].map(x=>`<th>${x}°</th>`).join('')}</tr>${[['sin',['0','1/2','1/sqrt(2)','sqrt(3)/2','1']],['cos',['1','sqrt(3)/2','1/sqrt(2)','1/2','0']],['tan',['0','1/sqrt(3)','1','sqrt(3)','"not defined"']]].map(([n,r])=>`<tr><th>${n}</th>${r.map(x=>`<td>${x[0]==='"'?'not defined':M(x)}</td>`).join('')}</tr>`).join('')}</table></div>`;
+const UNITS=()=>`<div class="grp"><h3>Unit changes</h3><div class="fl">${[['1 m = 100 cm','Lengths'],['1 m² = 10,000 cm²','Areas: square the factor'],['1 m³ = 10,00,000 cm³ = 1000 litres','Volumes: cube the factor'],['1 litre = 1000 cm³','Capacity'],['1 hectare = 10,000 m²','Land']].map(([a,b])=>`<div class="f"><b>${b}</b><div class="m">${a}</div></div>`).join('')}</div></div>`;
+function drawF(){const q=$('fs').value.trim().toLowerCase(),t=$('ft').value,l=ALLF.filter(f=>inC(f)&&(!t||f.t===t)&&(!q||(f.n+' '+(f.g||'')+' '+f.t+' '+(f.o||'')).toLowerCase().includes(q)));
+ $('fc').textContent=l.length?`${l.length} formulas`:'Nothing matches. Try a shorter word, or choose All.';let h='';
+ for(const tp of[ME,AL,CO,GE,TR,ST,N]){const a=l.filter(f=>f.t===tp);if(!a.length)continue;if(tp===ME){for(const s of SH){const b=a.filter(f=>f.s===s);if(b.length)h+=`<div class="grp"><h3>${s.n}${s.x?' (extra)':''}</h3><div class="fl">${b.map(f=>card({...f,inG:1},hideF)).join('')}</div></div>`}if(!q)h+=UNITS()}
+  else h+=`<div class="grp"><h3>${tp}</h3><div class="fl">${a.map(f=>card(f,hideF)).join('')}</div></div>`;if(tp===TR&&!q&&G.cls!==1)h+=TRIG()}$('flist').innerHTML=h}
+/* ---------- random questions ---------- */
+let rng=Math.random;const seed=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const R=(a,b)=>a+Math.floor(rng()*(b-a+1)),pk=a=>a[R(0,a.length-1)],mix=a=>{a=[...a];for(let i=a.length-1;i;i--){const j=R(0,i);[a[i],a[j]]=[a[j],a[i]]}return a},nz=(a,b)=>{let x;do x=R(a,b);while(!x);return x};
+const inr=x=>'₹ '+fmt(x);
+const mcq=(right,wrong)=>{const o=mix([right,...mix([...new Set(wrong)].filter(x=>x!==right)).slice(0,3)]);return{o,i:o.indexOf(right)}};
+const TRI=[[7,24],[5,12],[3,4],[6,8],[21,28],[8,15],[9,12],[12,16],[14,48],[10,24]];
+function nice(s){const p={};for(const x of s.p)p[x.k]=R(4,20);const r=pk([3.5,7,7,14,21,10.5]);if('r'in p)p.r=r;
+ if(s.id==='cone'||s.id==='cone-hemisphere'||s.id==='tent')[p.r,p.h]=pk(TRI);if(s.id==='tent')p.H=R(3,15);
+ if('R'in p){p.r=R(3,10);p.R=p.r+R(1,5)}if(s.id==='heron')[p.a,p.b,p.c]=pk([[13,14,15],[3,4,5],[5,12,13],[9,10,17],[7,15,20],[25,39,56],[13,20,21],[10,17,21],[8,15,17],[26,28,30]]);if(s.id==='right-triangle')[p.p,p.b]=mix(pk(TRI));
+ if(s.id==='isosceles')[p.a,p.b]=pk([[13,10],[5,6],[10,12],[17,16],[25,14],[15,18]]);if(s.id==='rhombus')[p.d_1,p.d_2]=mix(pk(TRI).map(x=>2*x));if(s.id==='rectangle')p.b=Math.max(2,p.l-R(1,3));if(s.id==='parallelogram')p.a=p.h+R(1,5);if(s.id==='kite')p.d_1=p.d_2+R(2,8);return p}
+const an=w=>/^[aeiou]/i.test(w)?'an':'a';
+function shapeQ(s,rev,c){const old=piMode;piMode='22/7';try{const p=nice(s),e=calc(s,p),nmS=(s.s||s.n).toLowerCase(),kv=x=>`${x.n} ${fmt(p[x.k])} cm`,T1=`${an(nmS)[0].toUpperCase()+an(nmS).slice(1)} ${nmS}`;let r=null;
+ if(rev){const o=s.q.flatMap(q=>Object.keys(q.inv).map(k=>[q,k]));if(o.length){const[q,k]=pk(o),gv={...p,[q.k]:rd(e[q.k])};delete gv[k];const g=s.p.filter(x=>x.k!==k&&vars(q.inv[k]).has(x.k)),x=s.p.find(x=>x.k===k),a=ev(q.inv[k],gv);
+   r={q:`${T1} has ${[...g.map(kv),`${q.n.toLowerCase()} ${fmt(e[q.k])} ${U[q.d]}`].join(' and ')}. Find its ${x.n}.`,a:Math.abs(a-p[k])<.02?p[k]:a,u:'cm',w:[`${M(q.k+'='+q.e)}`,`Rearrange: ${M(k+'='+q.inv[k])}`,`${M(k+'='+q.inv[k],gv)} = <b>${fmt(p[k])} cm</b>`]};if(q.inv[k].startsWith('sqrt'))r.near=[[p[k]**2,'Take the square root at the end.']];if(k==='r')(r.near=r.near||[]).push([2*p[k],'That is the diameter. The question asks for the radius.'])}}
+ if(!r){const q=pk(s.q.filter(q=>q.k!=='s')),near=[];const alt=(x,m)=>{try{const y=ev(x,e);if(isFinite(y))near.push([y,m])}catch(z){}};if(/\^2/.test(q.e))alt(q.e.replace(/\^2/g,''),'It looks as if you did not square. Check every ² in the formula.');if(/\^3/.test(q.e))alt(q.e.replace(/\^3/g,'^2'),'It looks as if you squared where you should cube.');if('r'in p)near.push([ev(q.e,{...e,r:2*p.r}),'It looks as if you used the diameter in place of the radius.']);for(const z of s.q)if(z!==q)near.push([e[z.k],`That is the ${z.n.toLowerCase()}.`]);if(/1\/3|1\/2/.test(q.e))alt(q.e.replace(/1\/3\*|1\/2\*/g,''),'Check the fraction at the front of the formula.');
+  const need=[...vars(q.e)],pre=s.q.filter(z=>need.includes(z.k)&&z!==q);const g=s.p;r={q:`${T1} has ${g.map(kv).join(' and ')}. Find its ${q.n.toLowerCase()}.`,a:rd(e[q.k]),u:U[q.d],w:[...pre.map(z=>`First ${M(z.k+'='+z.e)} = ${fmt(e[z.k])}`),M(q.k+'='+q.e),`${M(q.k+'='+q.e,Object.fromEntries(Object.entries(e).filter(([k])=>k!==q.k)))} = <b>${fmt(e[q.k])} ${U[q.d]}</b>`],near};r.fig=figure(s,e)}
+ return{...r,t:ME,c}}finally{piMode=old}}
+function recall(f){const base=split(f.e)[1],rhs=f.e.slice(f.e.indexOf('=')+1);let env={},ks=[...vars(rhs)];const good=rhs;const mk=()=>{for(const k of ks)env[k]=R(2,9)+rng()*.5;if('R'in env)env.R=env.r+R(1,4);if('l'in env)env.l+=9;if('s'in env){env.s=30}};mk();
+ const c=[rhs.replace(/\^2/,''),rhs.replace(/\^2/,'^3'),rhs.replace(/\^3/,'^2'),rhs.replace(/1\/3/,'1/2'),rhs.replace(/1\/3\*/,''),rhs.replace(/1\/2\*/,''),rhs.replace(/1\/4/,'1/2'),rhs.replace(/4\/3/,'2/3'),rhs.replace(/2\/3/,'4/3'),rhs.replace(/^2\*/,''),rhs.replace(/^4\*/,'2*'),rhs.replace(/^3\*/,'2*'),rhs.replace(/^6\*/,'4*'),rhs.replace('-','+'),rhs.replace('+','-'),'2*('+rhs+')',rhs.replace(/\(n-1\)/,'n'),rhs.replace(/\(n\+1\)/,'(n-1)')].concat(f.s?f.s.q.filter(q=>!FN.includes(q.e)).map(q=>q.e):[]);
+ const seen=[ev(rhs,env)],w=[];for(const x of mix(c.slice(0,15)).concat(mix(c.slice(15)))){if(x===rhs)continue;let y;try{y=ev(x,env)}catch(e){continue}if(!isFinite(y)||seen.some(z=>Math.abs(z-y)<1e-6))continue;seen.push(y);w.push(M(x))}
+ if(w.length<2)return null;const lhs=mm(parse(f.e).x[0]);return{t:f.t,q:`Which formula gives the ${f.g?`${f.n.toLowerCase()} of ${an(f.g)} ${f.g.toLowerCase()}`:f.n[0].toLowerCase()+f.n.slice(1)}?`.replace('Hcf','HCF').replace('gST','GST'),...mcq(M(good),w.slice(0,3)),w:[`<math>${lhs}${mo('=')}${mm(parse(good))}</math>`].concat(f.o?[f.o]:[])}}
+/* c class, t topic, h harder */
+const nat=['real and unequal','real and equal','not real'];
+const GN=[
+{c:[5],t:N,f(){const a=[R(10,40),R(10,40),R(10,40)];a.push(R(10,30)*4-a.reduce((x,y)=>x+y,0)%4);while((a.reduce((x,y)=>x+y,0))%4)a[3]++;const s=a.reduce((x,y)=>x+y,0);return{q:`Find the average of ${a.join(', ')}.`,a:s/4,w:[`Sum = ${s}`,`${s} ÷ 4 = <b>${s/4}</b>`]}}},
+{c:[5,6],t:N,f(){const h=R(2,9),[x,y]=pk([[2,3],[3,4],[3,5],[4,5],[5,6],[2,7]]);return{q:`The HCF of ${h*x} and another number is ${h} and their LCM is ${h*x*y}. Find the other number.`,a:h*y,w:['HCF × LCM = product of the numbers',`${h} × ${h*x*y} ÷ ${h*x} = <b>${h*y}</b>`]}}},
+{c:[5,6],t:AL,f(){const x=R(3,30),a=R(4,40);return{q:`Find the missing number: ${M(`x+${a}=${x+a}`)}`,a:x,w:[`${x+a} − ${a} = <b>${x}</b>`]}}},
+{c:[6,7],t:AL,f(){const x=R(-6,12),a=R(2,9),b=nz(-15,15);return{q:`Solve ${M(poly([a,b])+'='+(a*x+b))}. Find x.`,a:x,w:[M(poly([a,0])+'='+(a*x)),`x = <b>${fmt(x)}</b>`],near:[[(a*x+2*b)/a,'Change the sign when a term crosses the equals sign.']]}}},
+{c:[6],t:N,f(){const w=R(4,20)*25,p=pk([12,16,20,24,36,40,60,72]);return{q:`What percentage of ${w} is ${w*p/100}?`,a:p,u:'%',w:[`${w*p/100} ÷ ${w} × 100 = <b>${p}%</b>`]}}},
+{c:[7],t:N,f(){const P=R(4,40)*250,r=R(4,12),t=R(2,5);return{q:`Find the simple interest on ${inr(P)} at ${r}% per year for ${t} years.`,a:P*r*t/100,u:'₹',w:[M('I=P*r*t/100',{P,r,t})+` = <b>${inr(P*r*t/100)}</b>`],near:[[P*(1+r*t/100),'That is the amount. The question asks for the interest only.']]}}},
+{c:[7],t:N,f(){const v=R(2,20)*18;return{q:`Change ${v} km/h to m/s.`,a:v*5/18,u:'m/s',w:[`${v} × 5/18 = <b>${v*5/18} m/s</b>`],near:[[v*18/5,'Multiply by 5/18, not 18/5.']]}}},
+{c:[7],t:GE,f(){const a=R(30,80),b=R(30,80);return{q:`Two angles of a triangle are ${a}° and ${b}°. Find the third angle.`,a:180-a-b,u:'°',w:[`180 − ${a} − ${b} = <b>${180-a-b}°</b>`]}}},
+{c:[7,8],t:AL,f(){const x=R(-6,9),a=R(4,9),c=R(1,3),b=nz(-12,12),d=(a-c)*x+b;return{q:`Solve ${M(poly([a,b])+'='+poly([c,d]))}. Find x.`,a:x,w:[M(`${poly([a,0])}-${poly([c,0])}=${d}-(${b})`),M(poly([a-c,0])+'='+(d-b)),`x = <b>${fmt(x)}</b>`]}}},
+{c:[8],t:AL,f(){const s=R(5,14),p=R(4,20);return{q:`If ${M('a+b='+s)} and ${M('a*b='+p)}, find ${M('a^2+b^2')}.`,a:s*s-2*p,w:[M('a^2+b^2=(a+b)^2-2*a*b'),`${s*s} − ${2*p} = <b>${s*s-2*p}</b>`],near:[[s*s,'Subtract 2ab: (a + b)² is not a² + b².']]}}},
+{c:[8],t:GE,f(){const n=pk([5,6,8,9,10,12,15]);return{q:`Find each interior angle of a regular polygon with ${n} sides.`,a:180-360/n,u:'°',w:[`Exterior angle = 360 ÷ ${n} = ${360/n}°`,`180 − ${360/n} = <b>${180-360/n}°</b>`],near:[[360/n,'That is the exterior angle.'],[(n-2)*180,'That is the sum of all the interior angles.']]}}},
+{c:[8],t:N,f(){const m=R(4,30)*50,d=pk([5,10,12,15,20,25]);return{q:`An article marked ${inr(m)} is sold at ${d}% discount. Find the selling price.`,a:m*(1-d/100),u:'₹',w:[M('S=M*(1-d/100)',{M:m,d})+` = <b>${inr(m*(1-d/100))}</b>`],near:[[m*d/100,'That is the discount. Subtract it from the marked price.']]}}},
+{c:[9],t:AL,f(){let a,b,c,d;const x=nz(-5,7),y=nz(-5,7);do{a=R(1,6);b=nz(-5,5);c=R(1,6);d=nz(-5,5)}while(a*d===b*c);const ask=pk(['x','y']);return{q:`Solve ${M(poly([a,b],['x','y'])+'='+(a*x+b*y))} and ${M(poly([c,d],['x','y'])+'='+(c*x+d*y))}. Find ${M(ask)}.`,a:ask==='x'?x:y,w:['Make the coefficients of one letter equal, then add or subtract.',`x = <b>${fmt(x)}</b>, y = <b>${fmt(y)}</b>`],near:[[ask==='x'?y:x,`That is the value of ${ask==='x'?'y':'x'}.`]]}}},
+{c:[9,10],t:N,f(){const P=R(2,20)*1000,r=pk([5,8,10,12]),n=R(2,3),A=P*(1+r/100)**n;return{q:`Find the compound interest on ${inr(P)} at ${r}% per year for ${n} years, compounded yearly.`,a:rd(A-P),u:'₹',w:[M('A=P*(1+r/100)^n',{P,r,n})+` = ${inr(A)}`,`C.I. = A − P = <b>${inr(A-P)}</b>`],near:[[A,'That is the amount. Subtract the principal.'],[P*r*n/100,'That is simple interest.']]}}},
+{c:[9],t:CO,f(){const[p,q]=pk(TRI),a=R(-6,6),b=R(-6,6);return{q:`Find the distance between (${fmt(a)}, ${fmt(b)}) and (${fmt(a+p)}, ${fmt(b-q)}).`,a:Math.hypot(p,q),u:'units',w:[M('d=sqrt((x_2-x_1)^2+(y_2-y_1)^2)'),`√(${p}² + ${q}²) = <b>${Math.hypot(p,q)}</b>`],near:[[p*p+q*q,'Take the square root.']]}}},
+{c:[9],t:TR,f(){const[f,v]=pk([['sin',30],['sin',60],['cos',60],['cos',30],['tan',60],['tan',45],['sin',45],['tan',30]].map(([a,b])=>[a+' '+b+'°',{'sin 30':'1/2','cos 60':'1/2','sin 60':'sqrt(3)/2','cos 30':'sqrt(3)/2','tan 60':'sqrt(3)','tan 45':'1','sin 45':'1/sqrt(2)','tan 30':'1/sqrt(3)'}[a+' '+b]]));return{q:`What is the exact value of ${f}?`,...mcq(M(v),['1/2','sqrt(3)/2','sqrt(3)','1','1/sqrt(2)','1/sqrt(3)'].map(x=>M(x))),w:[`${f} = ${M(v)}`]}}},
+{c:[9],t:TR,f(){const[p,b]=pk(TRI),h=Math.hypot(p,b);return{q:`In a right-angled triangle ${M(`tan(theta)=${fr(p/b)}`)}. Find ${M('sin(theta)')} as a fraction or decimal.`,a:p/h,w:[`Hypotenuse for ${p}, ${b} is √(${p}² + ${b}²) = ${h}`,`sin θ = ${M(p+'/'+h)} = <b>${M(fr(p/h))}</b>`],near:[[b/h,'That is cos θ.']]}}},
+{c:[10],t:AL,f(){const p=nz(-7,9);let q;do q=nz(-7,9);while(q===p);return{q:`Find the larger root of ${M(poly([1,-(p+q),p*q])+'=0')}.`,a:Math.max(p,q),w:[`Factors: ${M(`(${poly([1,-p])})*(${poly([1,-q])})=0`)}`,`x = ${fmt(p)} or ${fmt(q)}, larger is <b>${fmt(Math.max(p,q))}</b>`],near:[[-Math.min(p,q),'Check the signs: if x − 3 = 0 then x = +3.'],[Math.min(p,q),'That is the smaller root.']]}}},
+{c:[10],t:AL,f(){let a,b,c,D;do{a=R(1,4);b=nz(-9,9);c=nz(-6,6);D=b*b-4*a*c}while(D<=0||Math.sqrt(D)%1===0);const x=(-b+Math.sqrt(D))/2/a;return{q:`Solve ${M(poly([a,b,c])+'=0')} by formula. Give the larger root to 2 decimal places.`,a:rd(x),w:[`Δ = ${M('b^2-4*a*c',{a,b,c})} = ${D}`,`${M(`x=(${-b}+-sqrt(${D}))/(${2*a})`)}`,`Larger root <b>${fmt(x)}</b>`],near:[[(-b-Math.sqrt(D))/2/a,'That is the smaller root.'],[-x,'Check the sign of −b.']]}}},
+{c:[10],t:AL,f(){const k=R(0,2);let a,b,c,D;if(k===1){const r=nz(-5,5);a=pk([1,4]);const s=Math.sqrt(a);b=2*s*r;c=r*r;D=0}else do{a=R(1,5);b=nz(-9,9);c=nz(-7,7);D=b*b-4*a*c}while(k?D>=0:D<=0);return{q:`What is the nature of the roots of ${M(poly([a,b,c])+'=0')}?`,...mcq(nat[k],nat),w:[`Δ = ${M('b^2-4*a*c',{a,b,c})} = ${fmt(D)}`,`So the roots are <b>${nat[k]}</b>.`]}}},
+{c:[10],t:AL,h:1,f(){const r=R(2,7),a=pk([1,4,9]),s=Math.sqrt(a);return{q:`Find the positive value of k for which ${M(`${a===1?'':a+'*'}x^2+k*x+${r*r}=0`)} has equal roots.`,a:2*s*r,w:['Equal roots need Δ = 0',`${M(`k^2-4*${a}*${r*r}=0`)}, so ${M('k^2='+4*a*r*r)}`,`k = <b>${2*s*r}</b>`]}}},
+{c:[10],t:AL,f(){const a=pk([-3,-2,2,3]),b=nz(-7,7);let p=R(-14,2),q=p+R(8,18);const o1=pk(['<','<=']),o2=pk(['<','<=']),r=[];for(let x=-60;x<=60;x++){const y=a*x+b;if((o1==='<'?y>p:y>=p)&&(o2==='<'?y<q:y<=q))r.push(x)}return{q:`How many integers satisfy ${M(`${p}${o1}${poly([a,b])}${o2}${q}`)}?`,a:r.length,w:[a<0?'Dividing by a negative number reverses the signs.':'Subtract the constant, then divide.',`Solution set {${r.map(fmt).join(', ')}}`,`<b>${r.length}</b> integers`]}}},
+{c:[10],t:AL,f(){const a=R(1,3),b=nz(-6,6),c=nz(-9,9),d=nz(-9,9),k=nz(-3,3),r=a*k**3+b*k*k+c*k+d;return{q:`Find the remainder when ${M(poly([a,b,c,d]))} is divided by ${M(poly([1,-k]))}.`,a:r,w:[`Put x = ${fmt(k)}`,`${M('a*k^3+b*k^2+c*k+d',{a,b,c,d,k})} = <b>${fmt(r)}</b>`],near:[[-a*k**3+b*k*k-c*k+d,`Put x = ${fmt(k)}, not ${fmt(-k)}.`]]}}},
+{c:[10],t:AL,h:1,f(){const k=nz(-3,3),a=nz(-5,5),b=nz(-8,8),c=-(k**3+a*k*k+b*k);return{q:`${M(poly([1,-k]))} is a factor of ${M(`x^3+p*x^2${b<0?'-':'+'}${Math.abs(b)}*x${c?(c<0?'-':'+')+Math.abs(c):''}`)}. Find p.`,a:a,w:[`f(${fmt(k)}) = 0`,`${fmt(k**3)} + ${k*k}p ${b*k<0?'−':'+'} ${Math.abs(b*k)} ${c<0?'−':'+'} ${Math.abs(c)} = 0`,`p = <b>${fmt(a)}</b>`]}}},
+{c:[10],t:AL,f(){const a=R(-5,12),d=nz(-4,8),n=R(12,40);return{q:`Find the ${n}th term of the AP ${[0,1,2].map(i=>fmt(a+i*d)).join(', ')}, …`.replace(/(\d+)th/,(_,n)=>n+(n%100>10&&n%100<14?'th':['th','st','nd','rd'][n%10]||'th')),a:a+(n-1)*d,w:[M('t_n=a+(n-1)*d',{a,n,d})+` = <b>${fmt(a+(n-1)*d)}</b>`],near:[[a+n*d,'Use (n − 1)d, not nd.']]}}},
+{c:[10],t:AL,f(){const a=R(1,12),d=R(2,8),n=R(10,30),s=n/2*(2*a+(n-1)*d);return{q:`Find the sum of the first ${n} terms of the AP ${a}, ${a+d}, ${a+2*d}, …`,a:s,w:[M('S_n=n/2*(2*a+(n-1)*d)',{a,n,d})+` = <b>${fmt(s)}</b>`],near:[[a+(n-1)*d,'That is the last term, not the sum.']]}}},
+{c:[10],t:AL,h:1,f(){const a=R(-4,10),d=nz(-3,7),m=R(3,6),n=m+R(4,9),k=n+R(5,15);return{q:`In an AP, term ${m} is ${fmt(a+(m-1)*d)} and term ${n} is ${fmt(a+(n-1)*d)}. Find term ${k}.`,a:a+(k-1)*d,w:[`Subtract: ${n-m}d = ${fmt((n-m)*d)}, so d = ${fmt(d)}`,`a = ${fmt(a)}`,`${fmt(a)} + ${k-1} × (${fmt(d)}) = <b>${fmt(a+(k-1)*d)}</b>`]}}},
+{c:[10],t:AL,f(){const a=R(1,5),r=pk([2,3,-2]),n=R(5,7);return{q:`Find term ${n} of the GP ${[0,1,2].map(i=>fmt(a*r**i)).join(', ')}, …`,a:a*r**(n-1),w:[M('t_n=a*r^(n-1)',{a,r,n})+` = <b>${fmt(a*r**(n-1))}</b>`],near:[[a*r**n,'The power is n − 1, not n.']]}}},
+{c:[10],t:AL,h:1,f(){const d=pk([120,180,240,300,360]),L=[];for(let v=20;v<=90;v+=5)for(const i of[5,10,15,20])if((d/v-d/(v+i))*60%6===0)L.push([v,i]);const[v,i]=pk(L),h=d/v-d/(v+i);return{q:`A car covers ${d} km at a uniform speed. If the speed were ${i} km/h more, it would take ${fmt(h*60)} minutes less. Find the original speed.`,a:v,u:'km/h',w:[M(`${d}/x-${d}/(x+${i})=${fr(h)}`),`Simplify: ${M(`x^2+${i}*x-${rd(d*i/h)}=0`)}`,`x = <b>${v} km/h</b> (reject the negative root)`],near:[[v+i,'That is the increased speed.']]}}},
+{c:[10],t:AL,f(){const m=[0,0,0,0].map(()=>R(-3,5)),v=[0,0].map(()=>R(-3,6)),a=m[0]*v[0]+m[1]*v[1];const x=(r)=>`<mrow><mo>[</mo><mtable>${r.map(q=>`<mtr>${q.map(z=>`<mtd><mn>${fmt(z)}</mn></mtd>`).join('')}</mtr>`).join('')}</mtable><mo>]</mo></mrow>`;return{q:`<math>${x([[m[0],m[1]],[m[2],m[3]]])}${x([[v[0]],[v[1]]])}</math> Find the top entry of the product.`,a,w:[`Row 1 × column: ${M('a*p+b*q',{a:m[0],p:v[0],b:m[1],q:v[1]})} = <b>${fmt(a)}</b>`]}}},
+{c:[10],t:CO,f(){const m=R(1,4),n=R(1,4),k=R(1,3),a=R(-6,6),x=a+m*k;return{q:`P divides the join of A(${fmt(a)}, 2) and B(${fmt(a+(m+n)*k)}, 9) in the ratio ${m} : ${n}. Find the x-coordinate of P.`,a:x,w:[M('x=(m*x_2+n*x_1)/(m+n)',{m,n,x_1:a,x_2:a+(m+n)*k})+` = <b>${fmt(x)}</b>`],near:[[a+n*k,'You have m and n the wrong way round: m goes with x₂.']]}}},
+{c:[10],t:CO,f(){const s=nz(-5,5),c=nz(-9,9),k=R(1,4),x=R(-3,3),y=s*x+c+nz(-6,6);return{q:`A line parallel to ${M(poly([s*k,-k],['x','y'])+'='+(-c*k))} passes through (${fmt(x)}, ${fmt(y)}). Find its y-intercept.`,a:y-s*x,w:[`Parallel, so the slope is the same: m = ${fmt(s)}`,`c = y − mx = ${fmt(y)} − (${fmt(s*x)}) = <b>${fmt(y-s*x)}</b>`]}}},
+{c:[10],t:CO,f(){const a=nz(-6,6),b=nz(-6,6);return{q:`A line has slope ${M(fr(a/b))}. Find the slope of a line perpendicular to it.`,a:-b/a,w:[M('m_1*m_2=-1'),`m₂ = <b>${M(fr(-b/a))}</b>`],near:[[b/a,'Change the sign as well as turning it over.'],[a/b,'That is the slope of a parallel line.']]}}},
+{c:[10],t:CO,h:1,f(){const x=2*R(-4,4),y=2*R(-4,4),p=2*nz(-3,3),q=2*nz(-3,3),s=-p/q,mx=x+p/2,my=y+q/2;return{q:`Find the y-intercept of the perpendicular bisector of the join of A(${fmt(x)}, ${fmt(y)}) and B(${fmt(x+p)}, ${fmt(y+q)}).`,a:my-s*mx,w:[`Midpoint (${fmt(mx)}, ${fmt(my)})`,`Slope of AB = ${M(fr(q/p))}, so the bisector has slope ${M(fr(s))}`,`c = ${fmt(my)} − (${M(fr(s*mx))}) = <b>${M(fr(my-s*mx))}</b>`]}}},
+{c:[10],t:N,f(){const P=R(2,20)*100,n=pk([12,18,24,36]),r=pk([6,8,9,10]),I=P*n*(n+1)/24*r/100;return{q:`${inr(P)} is deposited every month for ${n} months in a recurring deposit at ${r}% per year. Find the maturity value.`,a:rd(P*n+I),u:'₹',w:[M('I=P*n*(n+1)/(2*12)*(r/100)',{P,n,r})+` = ${inr(I)}`,`Deposits ${inr(P*n)} + ${inr(I)} = <b>${inr(P*n+I)}</b>`],near:[[I,'That is the interest. Add the money deposited.'],[P*n+I*12,'The formula has 2 × 12 in the denominator.']]}}},
+{c:[10],t:N,h:1,f(){const P=R(2,12)*100,n=pk([12,24,36]),r=pk([6,8,10]),I=P*n*(n+1)/24*r/100;return{q:`In a recurring deposit of ${inr(P)} a month for ${n} months, the maturity value is ${inr(P*n+I)}. Find the yearly rate of interest.`,a:r,u:'%',w:[`Interest = ${inr(P*n+I)} − ${inr(P*n)} = ${inr(I)}`,`${M('r=I*100*24/(P*n*(n+1))',{I,P,n})} = <b>${r}%</b>`]}}},
+{c:[10],t:N,f(){const F=pk([10,50,100]),V=F*pk([1.2,1.5,1.25,.8,2]),n=R(4,30)*10,r=pk([8,10,12,15]);return{q:`${inr(n*V)} is invested in ${inr(F)} shares quoted at ${inr(V)}, paying ${r}% dividend. Find the annual income.`,a:n*r/100*F,u:'₹',w:[`Shares = ${fmt(n*V)} ÷ ${fmt(V)} = ${n}`,`${M('D=n*r/100*F',{n,r,F})} = <b>${inr(n*r/100*F)}</b>`],near:[[n*r/100*V,'Dividend is on face value, not market value.']]}}},
+{c:[10],t:N,f(){const P=R(4,60)*250,r=pk([5,12,18]);return{q:`Goods worth ${inr(P)} are sold within a state at ${r}% GST. Find the CGST.`,a:P*r/200,u:'₹',w:[`GST = ${inr(P*r/100)}`,`CGST is half: <b>${inr(P*r/200)}</b>`],near:[[P*r/100,'That is the full GST. CGST is half of it.']]}}},
+{c:[10],t:TR,f(){const d=R(2,12)*10,th=pk([30,45,60]),h=d*Math.tan(th*D);return{q:`From a point ${d} m from the foot of a tower, the angle of elevation of the top is ${th}°. Find the height. (√3 = 1.732)`,a:rd(h),u:'m',w:[M('h=d*tan(theta)',{d,theta:th})+` = <b>${fmt(h)} m</b>`],near:[[d/Math.tan(th*D),'tan θ is height over distance, so multiply by the distance.']]}}},
+{c:[10],t:TR,h:1,f(){const h=R(2,12)*10,g=h*(Math.sqrt(3)-1/Math.sqrt(3));return{q:`From the top of a ${h} m tower, the angles of depression of two cars in line on the same side are 30° and 60°. Find the distance between the cars. (√3 = 1.732)`,a:rd(g),u:'m',w:[`Far car: ${h} ÷ tan 30° = ${fmt(h*Math.sqrt(3))} m`,`Near car: ${h} ÷ tan 60° = ${fmt(h/Math.sqrt(3))} m`,`Difference = <b>${fmt(g)} m</b>`],near:[[h*(Math.sqrt(3)+1/Math.sqrt(3)),'Same side, so subtract the distances.']]}}},
+{c:[10],t:TR,f(){const l=pk([['sin(theta)^2+cos(theta)^2','1'],['sec(theta)^2-tan(theta)^2','1'],['1+tan(theta)^2','sec(theta)^2'],['cosec(theta)^2-1','cot(theta)^2'],['1-sin(theta)^2','cos(theta)^2'],['tan(theta)*cos(theta)','sin(theta)']]);return{q:`Simplify ${M(l[0])}.`,...mcq(M(l[1]),['1','sec(theta)^2','cot(theta)^2','cos(theta)^2','sin(theta)','tan(theta)^2'].map(x=>M(x))),w:[M(l[0]+'='+l[1])]}}},
+{c:[10],t:GE,f(){const a=R(25,75),k=R(0,2);return k===0?{q:`An arc makes an angle of ${2*a}° at the centre of a circle. Find the angle it makes at the remaining circumference.`,a:a,u:'°',w:['Angle at the centre is twice the angle at the remaining circumference.',`${2*a} ÷ 2 = <b>${a}°</b>`],near:[[4*a,'Halve it: the centre angle is the larger one.']]}:k===1?{q:`ABCD is a cyclic quadrilateral and angle A = ${a+40}°. Find angle C.`,a:140-a,u:'°',w:['Opposite angles of a cyclic quadrilateral are supplementary.',`180 − ${a+40} = <b>${140-a}°</b>`]}:{q:`AB is a diameter, C is on the circle and angle CAB = ${a}°. Find angle CBA.`,a:90-a,u:'°',w:['Angle in a semicircle is 90°.',`90 − ${a} = <b>${90-a}°</b>`]}}},
+{c:[10],t:GE,f(){const[a,b,t]=pk([[4,9,6],[4,16,8],[9,16,12],[3,12,6],[2,18,6],[5,20,10],[8,18,12]]);return{q:`PT is a tangent and PAB is a secant with PA = ${a} cm and AB = ${b-a} cm. Find PT.`,a:t,u:'cm',w:[`PB = ${a} + ${b-a} = ${b}`,`${M('"PT"^2="PA"*"PB"')} = ${a} × ${b} = ${a*b}`,`PT = <b>${t} cm</b>`],near:[[Math.sqrt(a*(b-a)),'Use the whole length PB, not AB.'],[a*b,'Take the square root.']]}}},
+{c:[10],t:GE,f(){const a=R(2,6),b=a+R(1,4),k=R(2,9);return{q:`Two similar triangles have matching sides ${a} cm and ${b} cm. The smaller has area ${a*a*k} cm². Find the area of the larger.`,a:b*b*k,u:'cm²',w:[M(`A_2=${a*a*k}*(${b}/${a})^2`)+` = <b>${b*b*k} cm²</b>`],near:[[a*k*b,'Areas go as the square of the sides.']]}}},
+{c:[7,9],t:ST,f(){const n=pk([5,7]),a=mix([...Array(n)].map(()=>R(2,30))),s=[...a].sort((x,y)=>x-y);return{q:`Find the median of ${a.join(', ')}.`,a:s[(n-1)/2],w:[`In order: ${s.join(', ')}`,`Middle term is <b>${s[(n-1)/2]}</b>`],near:[[a[(n-1)/2],'Put the numbers in order first.'],[a.reduce((x,y)=>x+y,0)/n,'That is the mean.']]}}},
+{c:[10],t:ST,f(){const x=[5,15,25,35],f=x.map(()=>R(2,12)),n=f.reduce((a,b)=>a+b),s=f.reduce((a,b,i)=>a+b*x[i],0);return{q:`Classes 0–10, 10–20, 20–30, 30–40 have frequencies ${f.join(', ')}. Find the mean.`,a:rd(s/n),w:['Class marks: 5, 15, 25, 35',`Σfx = ${s}, Σf = ${n}`,`${s} ÷ ${n} = <b>${fmt(s/n)}</b>`]}}},
+{c:[8,10],t:ST,f(){const s=R(3,11),f=6-Math.abs(s-7);return{q:`Two dice are thrown together. Find the probability that the total is ${s}. Give a fraction.`,a:f/36,w:['36 outcomes in all.',`Pairs that total ${s}: ${[1,2,3,4,5,6].filter(i=>s-i>0&&s-i<7).map(i=>`(${i}, ${s-i})`).join(' ')}`,`${f} ÷ 36 = <b>${M(fr(f/36))}</b>`]}}},
+{c:[8,10],t:ST,f(){const n=pk([20,25,30,40,50]),k=pk([3,4,5,6,7]),f=Math.floor(n/k);return{q:`A card is drawn from cards numbered 1 to ${n}. Find the probability that the number is a multiple of ${k}. Give a fraction.`,a:f/n,w:[`Multiples: ${[...Array(f)].map((_,i)=>(i+1)*k).join(', ')}, that is ${f}`,`<b>${M(fr(f/n))}</b>`]}}},
+{c:[10],t:ME,h:1,f(){const r=pk([.5,1,1.5,2]),R1=r*pk([4,6,8,3]),n=(R1/r)**3;return{q:`A solid metal sphere of radius ${R1} cm is melted into small spheres of radius ${r} cm. How many are made?`,a:n,w:['Volume stays the same when metal is recast.',`${M('n=R^3/r^3',{R:R1,r})} = <b>${fmt(n)}</b>`],near:[[(R1/r)**2,'Volumes go as the cube of the radius.']]}}},
+{c:[10],t:ME,h:1,f(){const r=pk([3,6,9]),h=R(2,6)*4,k=pk([2,3]),n=0;const cr=r/k,ch=pk([h/2,h/4]);return{q:`A solid cylinder of radius ${r} cm and height ${h} cm is melted into cones of radius ${cr} cm and height ${ch} cm. How many cones are made?`,a:3*k*k*h/ch,w:[M('n=(pi*R^2*H)/(1/3*pi*r^2*h)'),`3 × ${k}² × ${h/ch} = <b>${3*k*k*h/ch}</b>`],near:[[k*k*h/ch,'A cone is one third of the cylinder with the same base and height.']]}}},
+{c:[10],t:ME,h:1,f(){const s=SB[pk(['cone-hemisphere','capsule','tent'])];return shapeQ(s,0,10)}},
+{c:[10],t:ME,h:1,f(){const p=pk([7,14]),v=R(2,8),t=pk([30,60,20]),l=22/7*(p/200)**2*v*1000*t/60;return{q:`Water flows at ${v} km/h through a pipe of diameter ${p} cm. How many litres pass in ${t} minutes?`,a:rd(l*1000),u:'litres',w:[`Radius = ${p/2} cm = ${p/200} m`,`Length of water in ${t} minutes = ${fmt(v*1000*t/60)} m`,`Volume = 22/7 × ${p/200}² × ${fmt(v*1000*t/60)} = ${fmt(l)} m³ = <b>${fmt(l*1000)} litres</b>`],near:[[l*4000,'You used the diameter in place of the radius.'],[l,'That is in m³. Multiply by 1000 for litres.']]}}},
+{c:[10],t:ME,h:1,f(){const r=R(2,5),R1=r+R(1,2),h=R(2,10)*7,d=pk([7,8,9]),V=22/7*(R1*R1-r*r)*h;return{q:`A metal pipe has outer radius ${R1} cm, inner radius ${r} cm and length ${h} cm. The metal weighs ${d} g per cm³. Find its mass in grams.`,a:rd(V*d),u:'g',w:[`${M('V=pi*(R^2-r^2)*h')} = 22/7 × (${R1*R1} − ${r*r}) × ${h} = ${fmt(V)} cm³`,`× ${d} = <b>${fmt(V*d)} g</b>`],near:[[22/7*(R1-r)**2*h*d,'R² − r² is not (R − r)².'],[V,'That is the volume. Multiply by the mass of 1 cm³.']]}}},
+{c:[10],t:ME,h:1,f(){const[r,h]=pk([[7,24],[21,28],[14,48],[3.5,12]]),l=Math.hypot(r,h),w=pk([1.1,2,5]),A=22/7*r*l;return{q:`A conical tent has base radius ${r} m and height ${h} m. How many metres of canvas ${w} m wide are needed?`,a:rd(A/w),u:'m',w:[`Slant height = √(${r}² + ${h}²) = ${l} m`,`Curved surface = 22/7 × ${r} × ${l} = ${fmt(A)} m²`,`÷ ${w} = <b>${fmt(A/w)} m</b>`],near:[[22/7*r*h/w,'Use the slant height l, not the height h.']]}}},
+{c:[10],t:ME,h:1,f(){const r=pk([3,6,9]),b=pk([2,3])*r,h=4*r**3/(3*b*b);return{q:`A solid sphere of radius ${r} cm is dropped into a cylinder of radius ${b} cm holding water and sinks completely. By how much does the water rise?`,a:h,u:'cm',w:['Volume of sphere = volume of water raised',`${M('4/3*pi*r^3=pi*R^2*h')}`,`h = 4 × ${r**3} ÷ (3 × ${b*b}) = <b>${fmt(h)} cm</b>`]}}}
+];
+const REC='Formula recall';
+function make(cls,topic,hard,k){for(let z=0;z<60;z++){const c=cls||R(1,2);let q=null;const inn=x=>at(x,c)&&!x.x;
+  const sh=SH.filter(inn),gn=GN.filter(g=>inn(g)&&(!topic||g.t===topic)),hg=gn.filter(g=>g.h),eg=gn.filter(g=>!g.h);
+  const rf=ALLF.filter(f=>inn(f)&&(f.s||f.v));
+  if(topic===REC){if(!rf.length)continue;q=recall(pk(rf))}
+  else{const canS=sh.length&&(!topic||topic===ME);const u=rng();
+   if(hard){if(hg.length&&(!canS||u<.8))q=pk(hg).f();else if(canS)q=shapeQ(pk(sh),1,c);else if(eg.length)q=pk(eg).f()}
+   else if(canS&&(topic===ME||!eg.length||u<.4))q=u<.1&&rf.length?recall(pk(rf.filter(f=>!topic||f.t===topic))):shapeQ(pk(sh),rng()<.4,c);
+   else if(eg.length){const g=pk(eg);q=g.f();q.t=g.t}}
+  if(!q||k.has(q.q))continue;if(!('o'in q)&&!isFinite(q.a))continue;q.t=q.t||(topic||ME);const g=GN.find(g=>0);if(topic&&topic!==REC)q.t=topic;q.c=c;k.add(q.q);return q}return null}
+const topicsFor=c=>{const ok=t=>!c||(t===ME?SH.some(s=>at(s,c)&&!s.x):t===REC?ALLF.some(f=>at(f,c)&&!f.x&&(f.s||f.v)):GN.some(g=>at(g,c)&&g.t===t));return[ME,AL,CO,GE,TR,ST,N,REC].filter(ok)};
+/* ---------- quiz ---------- */
+function startQuiz(o){const k=new Set,l=[];rng=o.seed?seed(o.seed):Math.random;for(let i=0;i<o.n;i++){const q=make(o.cls,o.topic,o.hard,k);if(q)l.push(q)}rng=Math.random;G.quiz={n:o.name,l,i:0,r:[]};save();go('tester');drawQ();$('quiz').scrollIntoView({block:'start'})}
+function readNum(s){s=s.replace(/[₹,\s°%]/g,'').replace(/−/g,'-').replace(/(cm|m|km\/h|m\/s|units|litres|g)[²³23^]*$/i,'');const m=s.match(/^(-?\d*\.?\d+)\/(-?\d*\.?\d+)$/);return m?m[1]/m[2]:s===''?NaN:+s}
+const right=(x,a)=>Math.abs(x-a)<=(Number.isInteger(a)&&Math.abs(a)<50?.011:Math.max(Math.abs(a)<1?.0051:.011,Math.abs(a)*.002));
+const shown=q=>q.o?q.o[q.i]:(q.u==='₹'?'₹ ':'')+(Math.abs(q.a)<1&&q.a%1?M(fr(q.a))+` (${fmt(q.a)})`:fmt(q.a))+(q.u&&q.u!=='₹'?(q.u==='°'||q.u==='%'?'':' ')+q.u:'');
+function drawQ(){const z=G.quiz;if(!z){$('quiz').innerHTML='';hist();return}if(z.i>=z.l.length)return endQ();const q=z.l[z.i],done=z.r[z.i];$('hist').innerHTML='';
+ $('quiz').innerHTML=`<div class="row" style="justify-content:space-between;margin:16px 0 8px"><b>${z.n}: question ${z.i+1} of ${z.l.length}</b><button id="quit">End test</button></div><div class="dots">${z.l.map((_,i)=>`<i class="${z.r[i]?z.r[i].ok?'y':'n':''}"></i>`).join('')}</div><div class="qq">${q.q}</div>${q.fig?`<div class="paper">${q.fig}</div>`:''}`+
+ (q.o?`<div class="opts">${q.o.map((o,i)=>`<button data-i="${i}" ${done?'disabled':''} class="${done?i===q.i?'r':done.x===i?'w':'':''}">${o}</button>`).join('')}</div>`:`<form class="row" id="af"><label style="flex:1 1 180px">Your answer${q.u?` (${q.u})`:''}<input id="ai" inputmode="text" autocomplete="off" ${done?`disabled value="${done.x}"`:''}></label>${done?'':'<button class="go" style="align-self:end">Check</button>'}</form><p class="sm" id="am"></p>`)+
+ (done?`<div class="fb" role="status"><h3 class="${done.ok?'y':'n'}">${done.ok?'Correct':'Not yet'}</h3>${done.ok?'':`<div>Answer: <b>${shown(q)}</b></div>`}${done.m?`<div>${done.m}</div>`:''}${q.w.map(x=>`<div>${x}</div>`).join('')}</div><button class="go" id="nx">${z.i+1<z.l.length?'Next question':'See result'}</button>`:(q.o?'':'')+`<button id="skip" style="margin-top:12px">Show me how</button>`);
+ $('quit').onclick=()=>{if(z.r.length)z.l=z.l.slice(0,z.r.length),z.i=z.l.length;else G.quiz=null;save();drawQ()};
+ const mark=(ok,x,m)=>{z.r[z.i]={ok,x,m};const h=G.hist[q.t]||(G.hist[q.t]=[0,0]);h[0]+=ok?1:0;h[1]++;save();drawQ();$('nx').focus({preventScroll:true})};
+ if(done){$('nx').onclick=()=>{z.i++;save();drawQ();$('quiz').scrollIntoView({block:'start'})};return}
+ $('skip').onclick=()=>mark(false,q.o?-1:'','');
+ if(q.o)$('quiz').querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>mark(+b.dataset.i===q.i,+b.dataset.i));
+ else $('af').onsubmit=e=>{e.preventDefault();const t=$('ai').value,x=readNum(t);if(!isFinite(x)){$('am').textContent='Type a number, for example 154 or 3/4.';return}const ok=right(x,q.a);let m='';if(!ok)for(const[v,s]of q.near||[])if(isFinite(v)&&Math.abs(x-v)<=Math.max(.011,Math.abs(v)*.003)&&!right(v,q.a)){m=s;break}if(!ok&&!m&&right(-x,q.a))m='The size is right but the sign is wrong.';mark(ok,String(x),m)}}
+function endQ(){const z=G.quiz,k=z.r.filter(r=>r.ok).length,miss=z.l.filter((_,i)=>!z.r[i].ok);$('quiz').innerHTML=`<p style="margin-top:20px">${z.n}</p><div class="score">${k} / ${z.l.length}</div><div class="row" style="margin:14px 0">${miss.length?'<button class="go" id="again">Retry the ones missed</button>':''}<button id="new">New test</button></div>${miss.length?`<h3 style="margin-top:18px">To revise</h3>${miss.map(q=>`<div class="f"><div>${q.q}</div><div class="m"><b>${shown(q)}</b></div><div class="sm m">${q.w[0]}</div></div>`).join('')}`:'<p>Every one right. Try the harder level next.</p>'}`;
+ if(miss.length)$('again').onclick=()=>{G.quiz={n:'Retry',l:miss,i:0,r:[]};save();drawQ()};$('new').onclick=()=>{G.quiz=null;save();drawQ();$('tset').scrollIntoView()};hist()}
+function hist(){const h=Object.entries(G.hist).sort((a,b)=>a[1][0]/a[1][1]-b[1][0]/b[1][1]);$('hist').innerHTML=h.length?`<h3 style="margin:26px 0 8px">Your topics, weakest first</h3>${h.map(([t,[a,b]])=>`<div class="bar"><b>${t}</b><span><i style="width:${a/b*100}%"></i></span><span style="background:none">${a} / ${b}</span></div>`).join('')}<button id="clr" style="margin-top:10px">Clear scores</button>`:'';if(h.length)$('clr').onclick=()=>{G.hist={};save();hist()}}
+/* ---------- today ---------- */
+let off=0;const dayNo=()=>{const d=new Date;return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)};
+function drawT(){const d=new Date;$('td').textContent='Formulas for '+d.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long'});rng=seed(77);const l=mix(ALLF.filter(f=>inC(f)&&!f.x));rng=Math.random;const n=Math.ceil(l.length/6),k=((dayNo()+off)%n)*6;$('tn').textContent=`Six a day${G.cls?`, ${LV[G.cls].toLowerCase()}`:''}. The full set of ${l.length} comes round every ${n} days.`;$('tl').innerHTML=l.slice(k,k+6).map(f=>card(f,true)).join('')}
+/* ---------- wiring ---------- */
+function setCls(c){G.cls=c;$('cls').innerHTML=[0,1,2].map(x=>`<button data-c="${x}" aria-pressed="${x===c}">${LV[x]}</button>`).join('');const tt=$('tt'),o=tt.value;tt.innerHTML='<option value="">Mixed</option>'+topicsFor(c).map(t=>`<option>${t}</option>`).join('');if([...tt.options].some(x=>x.value===o))tt.value=o;shapeList();drawShape();drawF();drawT();save()}
+function go(t){if(!TABS[t])t='shapes';G.tab=t;$('nav').innerHTML=Object.entries(TABS).map(([k,n])=>`<button data-t="${k}" aria-pressed="${k===t}">${n}</button>`).join('');for(const k in TABS)$(k).hidden=k!==t;if(t==='shapes'){shapeList();drawShape()}if(location.hash.slice(1)!==t)history.replaceState(null,'','#'+t);save()}
+$('nav').onclick=e=>{const b=e.target.closest('[data-t]');if(b)go(b.dataset.t)};$('cls').onclick=e=>{const b=e.target.closest('[data-c]');if(b)setCls(+b.dataset.c)};
+$('shape').onchange=e=>{G.shape=e.target.value;drawShape();save()};$('pi').value=G.pi;$('pi').onchange=e=>{G.pi=piMode=e.target.value;showShape();save()};
+$('m1').onclick=()=>{G.mode=1;drawShape();save()};$('m2').onclick=()=>{G.mode=2;drawShape();save()};
+$('eqt').onclick=e=>{const b=e.target.closest('[data-k]');if(b){G.eq=b.dataset.k;drawEq();save()}};
+$('ft').innerHTML='<option value="">All topics</option>'+[ME,AL,CO,GE,TR,ST,N].map(t=>`<option>${t}</option>`).join('');$('fs').oninput=drawF;$('ft').onchange=drawF;$('fh').onclick=()=>{hideF=!hideF;$('fh').textContent=hideF?'Show formulas':'Hide formulas';drawF()};
+$('start').onclick=()=>startQuiz({n:+$('tc').value,cls:G.cls,topic:$('tt').value,hard:$('tv').value==='1',name:(G.cls?LV[G.cls]:'All levels')+', '+($('tt').value||'mixed').toLowerCase()});
+$('tgo').onclick=()=>startQuiz({n:5,cls:G.cls,topic:'',hard:false,seed:dayNo()*31+G.cls+off*977,name:"Today's five"});$('tmore').onclick=()=>{off++;drawT()};
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(TABS[h]&&h!==G.tab)go(h)});
+setCls(G.cls);drawEq();drawQ();go(TABS[location.hash.slice(1)]?location.hash.slice(1):G.tab);
+}
+</script></body></html>

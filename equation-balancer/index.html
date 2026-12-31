@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Equation balancer</title>
+<meta name="description" content="Balance chemical equations on a seesaw of atoms, with hints and answers, a mole calculator and a formula reader.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0a1219);--ink:light-dark(#0c1c28,#edf5fa);--soft:light-dark(#e4f1fb,#132534);--blue:light-dark(#0a6ab4,#083d68);--link:light-dark(#0a5c9e,#7cc4ff);--sun:#ffd02e;--no:light-dark(#b3261e,#ff9d94)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Lexend,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,52px) max(16px,calc(50vw - 540px))}
+h1{font-size:clamp(32px,5vw,46px);line-height:1.05;margin:0 0 8px}h2{font-size:clamp(25px,3.6vw,34px);line-height:1.1;margin:0 0 8px}
+p{margin:0 0 14px;max-width:66ch}
+button,select,input{font:inherit;color:inherit;min-height:44px;border-radius:10px;border:2px solid transparent}
+button{cursor:pointer;padding:6px 16px;font-weight:600}button:disabled{opacity:.4;cursor:default}
+select,input{background:var(--bg);border-color:var(--link);padding:6px 10px;max-width:100%;width:100%}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+label{display:block;font-weight:600;font-size:15px}.row{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+.ghost{background:transparent;border-color:currentColor}.sun{background:var(--sun);color:#1b1600}
+sub{font-size:.7em;line-height:0}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+#play{background:var(--blue);color:#fff}
+#play select{background:#fff;color:#0c1c28;border-color:#fff}
+#eq{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px 8px;margin:20px 0 6px}
+.t{display:grid;grid-template-columns:44px auto 44px;align-items:center;background:#fff;color:#0c1c28;border-radius:14px;text-align:center}
+.t button{padding:0;font-size:24px;color:#0a5c9e;background:none}.t b{font-size:20px;white-space:nowrap}.t b i{font-style:normal;color:#b3261e;margin-right:3px}
+.op{font-size:24px;font-weight:700}
+#stage{position:relative;padding-bottom:62px}
+#tilt{transition:transform .45s cubic-bezier(.3,1.5,.5,1);transform-origin:50% 100%}
+#pans{display:grid;grid-template-columns:1fr 1fr;gap:18px;min-height:190px;align-items:end}
+.pan{display:flex;flex-wrap:wrap-reverse;justify-content:center;gap:5px;padding:0 4px}
+.pan svg{flex:none}
+#plank{height:12px;border-radius:6px;background:#fff}
+#stage::after{content:"";position:absolute;bottom:14px;left:50%;margin-left:-38px;border:38px solid transparent;border-top:0;border-bottom:48px solid var(--sun)}
+.sides{display:flex;justify-content:space-between;font-size:14px;position:absolute;bottom:0;left:0;right:0}
+#say{min-height:3.2em;text-align:center;max-width:none;font-size:18px;font-weight:600;margin:10px 0}
+#acts{justify-content:center}
+#count{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:10px;margin-top:20px}
+.el{border-radius:12px;padding:10px 12px;background:#0003;border:2px solid #fff5;font-size:15px}
+.el.ok{background:var(--sun);color:#1b1600;border-color:var(--sun)}.el strong{display:block;font-size:20px}
+.dot{display:inline-block;width:16px;height:16px;border-radius:50%;border:2px solid #fff;vertical-align:-2px;margin-right:6px}
+.el.ok .dot{border-color:#1b1600}
+details{margin-top:18px}summary{cursor:pointer;min-height:44px;padding:10px 0;font-weight:600}
+#own{background:#fff;color:#0c1c28}#ownmsg{margin-top:8px}
+</style>
+<section class="band" id="play">
+<a href="../" style="display:inline-block;color:inherit;font-size:15px;padding:8px 0;text-decoration:underline;text-underline-offset:3px">← All tools</a>
+<h1>Balance the equation</h1>
+<p>Change only the big numbers in front. The seesaw compares total mass, and it settles level when every atom on the left has a match on the right.</p>
+<label for="pick">Reaction</label><select id="pick"></select>
+<div id="eq"></div>
+<div id="stage"><div id="tilt"><div id="pans"><div class="pan" id="L"></div><div class="pan" id="R"></div></div><div id="plank"></div></div><div class="sides"><span id="ml"></span><span id="mr"></span></div></div>
+<p id="say" aria-live="polite"></p>
+<div class="row" id="acts"><button class="sun" id="hint">Hint</button><button class="ghost" id="undo">Undo</button><button class="ghost" id="reset">Reset</button><button class="ghost" id="ans">Show answer</button><button class="ghost" id="next">Next reaction</button></div>
+<div id="count"></div>
+<details><summary>Try your own equation</summary>
+<label for="own">Type it with + and =</label><div class="row"><input id="own" style="flex:1 1 230px" placeholder="Zn + HCl = ZnCl2 + H2" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="sun" id="go">Load</button></div><p id="ownmsg" aria-live="polite"></p></details>
+</section>
+
+<style>
+#calc{background:var(--soft)}
+#ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin:18px 0}
+input[type=range]{padding:0;border:0;background:none;accent-color:var(--link)}
+#big{font-size:clamp(19px,3vw,27px);font-weight:700;line-height:1.5;margin:0 0 14px;max-width:none}#big i{font-style:normal;color:var(--no)}
+#out{display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:12px}
+.s{background:var(--bg);border-radius:14px;padding:14px}.s.on{background:var(--sun);color:#1b1600}
+.s b{font-size:20px;display:block}.s strong{font-size:25px;display:block;line-height:1.3}
+#work{margin:20px 0 0;padding-left:22px}#work li{margin-bottom:8px}
+</style>
+<section class="band" id="calc">
+<h2>Use the big numbers to find mass and volume</h2>
+<p>The big numbers are a mole ratio. Pick what you are given, change the grams, and everything else scales with it.</p>
+<div id="ctl"><div><label for="cq">Reaction</label><select id="cq"></select></div><div><label for="cs">Given substance</label><select id="cs"></select></div><div><label for="cg">Mass given (g)</label><input id="cg" type="number" min="0" step="any" inputmode="decimal"></div><div><label for="ct">Find</label><select id="ct"></select></div></div>
+<label for="cr">Slide to change the mass</label><input id="cr" type="range" min="0" max="10" step="0.25">
+<p id="big"></p><div id="out"></div><ol id="work"></ol>
+</section>
+
+<style>
+#fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;align-items:start}
+#pre{margin-top:12px;gap:8px}#pre button{background:var(--soft);padding:6px 12px}
+#fs{font-size:clamp(34px,7vw,54px);font-weight:700;line-height:1.2;overflow-wrap:anywhere}
+#fa{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:19px;font-weight:600;margin:10px 0}#fa .dot{border-color:var(--ink)}
+ul{padding-left:20px;margin:0}li{margin-bottom:8px}
+</style>
+<section class="band" id="read">
+<h2>Read a formula correctly</h2>
+<p>A small number counts only the atom or bracket just before it. A big number in front multiplies the whole formula.</p>
+<div id="fgrid"><div><label for="f">Type a formula</label><input id="f" autocomplete="off" autocapitalize="off" spellcheck="false"><div class="row" id="pre"></div></div>
+<div aria-live="polite"><div id="fs"></div><div id="fa"></div><p id="fn"></p></div></div>
+</section>
+<section class="band" style="background:var(--sun);color:#1b1600"><h2>A reliable order for balancing</h2>
+<ul><li>Write every formula correctly first, then never touch the small numbers.</li><li>Balance metals, then other elements such as S, N and Cl.</li><li>Leave hydrogen until near the end, then oxygen.</li><li>If you need a half, double every big number.</li><li>Recount every element, then check the numbers have no common factor.</li></ul></section>
+
+<script>
+{
+const $=i=>document.getElementById(i),
+W={H:1,He:4,Li:7,C:12,N:14,O:16,F:19,Na:23,Mg:24,Al:27,Si:28,P:31,S:32,Cl:35.5,K:39,Ca:40,Cr:52,Mn:55,Fe:56,Ni:59,Cu:64,Zn:65,Br:80,Ag:108,I:127,Ba:137,Pb:207},
+COL={H:'#ffffff',O:'#e5322b',C:'#30363b',N:'#5b7cff',S:'#ffd02e',Cl:'#38b449',Mg:'#b6e35a',Al:'#b9c2c9',Cu:'#c8743a',Fe:'#9c4a22',Na:'#a86bd6',Pb:'#5d6b78',Mn:'#d64fa0',K:'#7d4bc0'},
+GAS=new Set(['H2','N2','O2','Cl2','NH3','NO','NO2','CO','CO2','SO2','CH4','C2H4','C2H6','C2H2','H2S','C3H8']),
+EQ=['Fe + Cl2 = FeCl3','Al(OH)3 = Al2O3 + H2O','NaOH + H2SO4 = Na2SO4 + H2O','CH3COOH + Mg = (CH3COO)2Mg + H2','AlN + H2O = Al(OH)3 + NH3','HCl + (NH4)2CO3 = NH4Cl + H2O + CO2','Mg + H2SO4 = MgSO4 + H2O + SO2','C + H2SO4 = CO2 + H2O + SO2','NH3 + CuO = Cu + H2O + N2','Pb(NO3)2 = PbO + NO2 + O2','Cu + HNO3 = Cu(NO3)2 + H2O + NO2','S + HNO3 = H2SO4 + H2O + NO2','NH3 + O2 = NO + H2O','KMnO4 + HCl = KCl + MnCl2 + H2O + Cl2'],
+esc=s=>s.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),
+sub=f=>esc(f).replace(/([A-Za-z)])(\d+)/g,'$1<sub>$2</sub>'),
+uni=f=>f.replace(/\d/g,d=>'₀₁₂₃₄₅₆₇₈₉'[d]),
+num=x=>String(+x.toFixed(2)),
+col=e=>COL[e]||'#ff8fb8',dark=e=>['O','C','N','Fe','Na','Pb','Mn','K','Cu'].includes(e),
+parse=f=>{const st=[{}],re=/([A-Z][a-z]?)(\d*)|(\()|\)(\d*)/y;let i=0;
+ if(!f)throw Error('Type a formula first.');
+ while(i<f.length){re.lastIndex=i;const m=re.exec(f);if(!m)throw Error(`I can't read "${f.slice(i)}". Use capitals for elements, such as Cu or O.`);
+  i=re.lastIndex;const add=(o,e,n)=>o[e]=(o[e]||0)+n,t=st[st.length-1];
+  if(m[1]){if(!W[m[1]])throw Error(`"${m[1]}" isn't an element this page knows. Check the capitals.`);add(t,m[1],+(m[2]||1))}
+  else if(m[3])st.push({});
+  else{if(st.length<2)throw Error('There is a closing bracket with no opening one.');const g=st.pop(),k=+(m[4]||1);for(const e in g)add(st[st.length-1],e,g[e]*k)}}
+ if(st.length>1)throw Error('A bracket is not closed.');return st[0]},
+mass=a=>Object.entries(a).reduce((s,[e,n])=>s+W[e]*n,0),
+gcd=(a,b)=>b?gcd(b,a%b):a,
+solve=(at,nl)=>{const els=[...new Set(at.flatMap(a=>Object.keys(a)))],n=at.length,
+ M=els.map(e=>at.map((a,j)=>(a[e]||0)*(j<nl?1:-1)));let r=0;const pv=[];
+ for(let c=0;c<n&&r<M.length;c++){let p=r;for(let k=r;k<M.length;k++)if(Math.abs(M[k][c])>Math.abs(M[p][c]))p=k;
+  if(Math.abs(M[p][c])<1e-9)continue;[M[r],M[p]]=[M[p],M[r]];const d=M[r][c];M[r]=M[r].map(v=>v/d);
+  M.forEach((q,k)=>{if(k!==r){const z=q[c];M[k]=q.map((v,j)=>v-z*M[r][j])}});pv.push(c);r++}
+ if(r===n)throw Error('This cannot be balanced. Check the formulas and that every element is on both sides.');
+ if(r<n-1)throw Error('This has more than one possible balance, so it may be two reactions in one.');
+ const fr=[...Array(n).keys()].find(c=>!pv.includes(c)),x=Array(n).fill(0);x[fr]=1;pv.forEach((c,k)=>x[c]=-M[k][fr]);
+ if(x.some(v=>v<1e-9))throw Error('This cannot be balanced as written. Check each formula.');
+ for(let k=1;k<500;k++)if(x.every(v=>Math.abs(v*k-Math.round(v*k))<1e-6)){const a=x.map(v=>Math.round(v*k)),g=a.reduce(gcd);return a.map(v=>v/g)}
+ throw Error('The numbers get too large for this page.')},
+read=s=>{const p=s.replace(/→|⟶|->|=>/g,'=').split('=');if(p.length!==2)throw Error('Use one = sign between the two sides.');
+ const [l,r]=p.map(q=>q.split('+').map(t=>t.replace(/\s/g,'').replace(/^\d+/,'')));const f=[...l,...r],at=f.map(parse);
+ if(f.length>8)throw Error('Use up to 8 substances.');
+ const a=solve(at,l.length);if(Math.max(...a)>20)throw Error('The numbers get too large for this page.');return{f,at,nl:l.length,a}},
+pretty=(q,c)=>q.f.map((f,j)=>(j?(j===q.nl?' → ':' + '):'')+(c&&c[j]>1?`<i>${c[j]}</i>`:'')+sub(f)).join('');
+
+let S={i:0,own:'',co:[],h:[],done:[],cq:6,cs:0,ct:1,cg:60,f:'Al(OH)3'},Q,C;
+try{S.done=JSON.parse(localStorage.getItem('eqb-done'))||[]}catch{}
+
+const mol=(a,big)=>{const L=Object.entries(a).sort((x,y)=>W[y[0]]-W[x[0]]).flatMap(([e,n])=>Array(n).fill(e)),r=big?11:7,
+ P=L.map((e,k)=>{const d=1.55*r*Math.sqrt(k),t=k*2.4;return[d*Math.cos(t),d*Math.sin(t),e]}),
+ z=1.55*r*Math.sqrt(L.length-1)+r+1.5;
+ return`<svg width="${2*z}" height="${2*z}" viewBox="${-z} ${-z} ${2*z} ${2*z}">`+P.reverse().map(([x,y,e])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${col(e)}" stroke="#0c1c28" stroke-width="1.5"/>`+(big?`<text x="${x}" y="${y+4}" text-anchor="middle" font-size="11" font-weight="700" fill="${dark(e)?'#fff':'#0c1c28'}">${e}</text>`:'')).join('')+'</svg>'},
+els=()=>{const o=[...new Set(Q.at.flatMap(a=>Object.keys(a)))],k=e=>e==='O'?9:e==='H'?8:e==='C'?2:['S','N','Cl'].includes(e)?3:1;return o.sort((a,b)=>k(a)-k(b))},
+cnt=(e,s)=>Q.at.reduce((t,a,j)=>t+((j<Q.nl)===s?(a[e]||0)*S.co[j]:0),0),
+bad=()=>els().filter(e=>cnt(e,true)!==cnt(e,false)),
+picks=()=>{$('pick').innerHTML=EQ.map((e,k)=>`<option value="${k}">${uni(e).replace('=','→')}${S.done.includes(k)?' ✓':''}</option>`).join('')+(S.own?`<option value="-1">Your own: ${esc(uni(S.own))}</option>`:'');$('pick').value=S.i};
+const draw=msg=>{
+ const b=bad(),g=S.co.reduce(gcd);
+ $('eq').innerHTML=Q.f.map((f,j)=>(j?`<span class="op">${j===Q.nl?'→':'+'}</span>`:'')+`<div class="t"><button data-j="${j}" data-d="-1" aria-label="Fewer ${esc(f)}" ${S.co[j]<2?'disabled':''}>−</button><b><i>${S.co[j]}</i>${sub(f)}</b><button data-j="${j}" data-d="1" aria-label="More ${esc(f)}" ${S.co[j]>19?'disabled':''}>+</button></div>`).join('');
+ const tot=Q.at.reduce((t,a,j)=>t+S.co[j]*Object.values(a).reduce((x,y)=>x+y),0),
+ side=s=>Q.at.map((a,j)=>(j<Q.nl)===s?mol(a,tot<34).repeat(S.co[j]):'').join('');
+ $('L').innerHTML=side(true);$('R').innerHTML=side(false);
+ const m=s=>Q.at.reduce((t,a,j)=>t+((j<Q.nl)===s?mass(a)*S.co[j]:0),0),l=m(true),r=m(false),
+ half=$('stage').clientWidth/2||200,drop=Math.max(-1,Math.min(1,(r-l)/Math.max(r,l)*2.2))*24;
+ $('tilt').style.transform=`rotate(${Math.atan(drop/half)}rad)`;
+ $('ml').textContent=`Left ${num(l)} g`;$('mr').textContent=`Right ${num(r)} g`;
+ $('count').innerHTML=els().map(e=>{const x=cnt(e,true),y=cnt(e,false);return`<div class="el ${x===y?'ok':''}"><span class="dot" style="background:${col(e)}"></span>${e}<strong>${x} ${x===y?'=':'≠'} ${y}</strong>${x===y?'matched':x<y?`${y-x} more needed on left`:`${x-y} more needed on right`}</div>`}).join('');
+ if(!b.length&&g===1&&S.i>=0&&!S.done.includes(S.i)&&!S.shown){S.done.push(S.i);try{localStorage.setItem('eqb-done',JSON.stringify(S.done))}catch{}picks()}
+ $('say').textContent=msg||(b.length?`Not balanced yet: ${b.join(', ')} ${b.length>1?"don't":"doesn't"} match.`:g>1?`Every atom matches, but divide all the big numbers by ${g} for the simplest form.`:'Balanced. Every atom that goes in comes out.');
+ $('undo').disabled=!S.h.length},
+load=(i,keep)=>{S.i=i;Q=read(i<0?S.own:EQ[i]);if(!keep){S.co=Q.f.map(()=>1);S.h=[];S.shown=false}picks();draw()},
+set=c=>{S.h.push([...S.co]);S.co=c};
+$('eq').onclick=e=>{const t=e.target.closest('button');if(!t)return;const{j,d}=t.dataset,c=[...S.co];c[j]+=+d;set(c);draw();const n=$('eq').querySelector(`[data-j="${j}"][data-d="${d}"]`);if(!n.disabled)n.focus({preventScroll:true})};
+$('pick').onchange=e=>load(+e.target.value);
+$('next').onclick=()=>load((S.i+1)%EQ.length);
+$('reset').onclick=()=>{set(Q.f.map(()=>1));S.shown=false;draw()};
+$('undo').onclick=()=>{S.co=S.h.pop();draw()};
+$('ans').onclick=()=>{S.shown=true;set([...Q.a]);draw('This is the balanced equation. Press Reset and try it from the start.')};
+$('hint').onclick=()=>{const b=bad();if(!b.length)return draw();const e=b[0],x=cnt(e,true),y=cnt(e,false),lo=x<y,
+ w=Q.f.filter((f,j)=>(j<Q.nl)===lo&&Q.at[j][e]).map(uni).join(' or ');
+ draw(`Look at ${e}: ${x} on the left, ${y} on the right. Try more ${w}.`)};
+$('go').onclick=()=>{try{const s=$('own').value.trim();read(s);S.own=s;load(-1);$('ownmsg').textContent='Loaded above.';$('pick').scrollIntoView({block:'start'})}catch(e){$('ownmsg').textContent=e.message}};
+$('own').onkeydown=e=>{if(e.key==='Enter')$('go').click()};
+
+const unit=j=>mass(C.at[j])*C.a[j],
+calc=src=>{const g=Math.max(0,+S.cg||0),k=g/unit(S.cs),j=S.ct,M=mass(C.at[S.cs]),T=mass(C.at[j]),n=g/M,nt=k*C.a[j],gas=GAS.has(C.f[j]);
+ if(src!=='n')$('cg').value=S.cg;if(src!=='r')$('cr').value=k;
+ $('big').innerHTML=pretty(C,C.a);
+ $('out').innerHTML=C.f.map((f,q)=>`<div class="s ${q===S.cs?'on':''}"><b>${sub(f)}</b>${num(k*C.a[q])} mol<strong>${num(k*unit(q))} g</strong>${GAS.has(f)?num(k*C.a[q]*22.4)+' L at STP':q===S.cs?'given':''}</div>`).join('');
+ $('work').innerHTML=[`Moles of ${sub(C.f[S.cs])} = ${num(g)} ÷ ${num(M)} = <b>${num(n)} mol</b>`,
+ `Ratio ${sub(C.f[S.cs])} : ${sub(C.f[j])} = ${C.a[S.cs]} : ${C.a[j]}, so moles of ${sub(C.f[j])} = ${num(n)} × ${C.a[j]}${C.a[S.cs]>1?' ÷ '+C.a[S.cs]:''} = <b>${num(nt)} mol</b>`,
+ `Mass of ${sub(C.f[j])} = ${num(nt)} × ${num(T)} = <b>${num(nt*T)} g</b>`].concat(gas?[`Volume of ${sub(C.f[j])} at STP = ${num(nt)} × 22.4 = <b>${num(nt*22.4)} L</b>`]:[]).map(x=>`<li>${x}</li>`).join('')},
+cload=()=>{C=read(EQ[S.cq]);const o=C.f.map((f,j)=>`<option value="${j}">${uni(f)}</option>`).join('');$('cs').innerHTML=$('ct').innerHTML=o;$('cq').value=S.cq;$('cs').value=S.cs;$('ct').value=S.ct;calc()},
+fresh=()=>{S.cg=+num(unit(S.cs)*2.5)};
+$('cq').innerHTML=EQ.map((e,k)=>`<option value="${k}">${uni(e).replace('=','→')}</option>`).join('');
+$('cq').onchange=e=>{S.cq=+e.target.value;S.cs=0;S.ct=1;C=read(EQ[S.cq]);fresh();cload()};
+$('cs').onchange=e=>{S.cs=+e.target.value;if(S.ct===S.cs)S.ct=S.cs?0:1;fresh();cload()};
+$('ct').onchange=e=>{S.ct=+e.target.value;calc()};
+$('cg').oninput=e=>{S.cg=e.target.value;calc('n')};
+$('cr').oninput=e=>{S.cg=+num(e.target.value*unit(S.cs));calc('r')};
+
+const PRE=[['Al(OH)3','The 3 is outside the bracket, so it counts both O and H: aluminium hydroxide.'],['Al(OH3)','With the 3 inside, only H is multiplied. This is not aluminium hydroxide, and it loses the mark.'],['2H2O','The big 2 means two water molecules. The substance is still water.'],['H2O2','A small 2 on O makes a different substance: hydrogen peroxide.'],['3Ca(NO3)2','Work from inside out: NO₃ twice, then everything three times.'],['(CH3COO)2Mg','The bracket holds the whole acetate group, taken twice.']],
+form=()=>{const v=S.f.replace(/\s/g,''),m=v.match(/^(\d*)(.*)$/),k=+(m[1]||1);
+ try{const a=parse(m[2]);$('fs').innerHTML=(m[1]||'')+sub(m[2]);
+ $('fa').innerHTML=Object.entries(a).map(([e,n])=>`<span><span class="dot" style="background:${col(e)}"></span>${e} × ${n*k}</span>`).join('');
+ $('fn').textContent=(PRE.find(p=>p[0]===v)||[,''])[1]+` Total mass: ${num(mass(a)*k)} g${k>1?` for ${k} moles`:' per mole'}.`}
+ catch(e){$('fs').textContent=v;$('fa').innerHTML='';$('fn').textContent=e.message}};
+$('pre').innerHTML=PRE.map(p=>`<button data-f="${p[0]}">${uni(p[0].replace(/^\d/,''))&&(p[0].match(/^\d/)||[''])[0]+uni(p[0].replace(/^\d/,''))}</button>`).join('');
+$('pre').onclick=e=>{const f=e.target.dataset.f;if(f){S.f=$('f').value=f;form()}};
+$('f').oninput=e=>{S.f=e.target.value;form()};
+
+const start=d=>{const had=d&&d.co;if(had)S={...S,...d};load(S.i,had);cload();$('f').value=S.f;form()};
+let w=innerWidth;addEventListener('resize',()=>{if(innerWidth!==w){w=innerWidth;draw($('say').textContent)}});
+const hot=window.claude?.hot;hot?.snapshot?.(()=>S);
+hot?.ready?hot.ready(start):start(hot?.data??{});
+}
+</script></body></html>

@@ -1,6 +1,6 @@
 # Tools
 
-Small, self-contained calculators. Each tool is a single HTML file with no build step and no backend; everything runs in the browser.
+Small, self-contained calculators and study practice pages. Each tool is a single HTML file with no build step and no backend; everything runs in the browser.
 
 Live at **https://sathisha.github.io/tools/** (redirects to `/simple-tools/`)
 
@@ -9,6 +9,9 @@ Live at **https://sathisha.github.io/tools/** (redirects to `/simple-tools/`)
 | EMI to Tenure | [`emi-tenure/`](emi-tenure/) | Adjust the EMI on a reducing-balance loan and see the years and months left, interest saved, a payoff chart and a yearly schedule. |
 | Higher EMI vs RD + Prepay | [`emi-vs-rd/`](emi-vs-rd/) | Compare adding a fixed extra amount to the EMI with saving it in an RD (quarterly compounding, taxed at your slab) and part-paying the loan at maturity. |
 | Gold Ornament Cost | [`gold-ornament/`](gold-ornament/) | Total cost of a gold ornament from rate, purity, wastage/VA, making charges, stones, discount, GST and old-gold exchange, plus a ±₹1,000 rate-sensitivity chart. |
+| Maths Formula Bench | [`maths-formulas/`](maths-formulas/) | Areas, perimeters, volumes and missing sides for 32 shapes, equation solvers with working, a formula sheet and a marked practice test (ICSE). |
+| Chemistry Equation Balancer | [`equation-balancer/`](equation-balancer/) | Balance equations on a seesaw of atoms, with a mole calculator and a formula reader. |
+| India Map Trainer | [`india-map-trainer/`](india-map-trainer/) | Practise the ICSE Geography map question; each mark is checked for distance or coverage. |
 
 ## Adding a tool
 
